@@ -269,6 +269,7 @@
   .printPage { padding: 0; background: #fff; }
   .printPage .onePager { max-width: none; padding: 40px 52px; border: 0; border-radius: 0; box-shadow: none; zoom: .6; }
   .printPage .opShot { width: 74%; margin-inline: auto; }
+  .printPage .opFeatures li { font-size: .9rem; }
   .printPage .onePager * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 
