@@ -47,7 +47,7 @@ Everything on the page is in `content/partners.ts`, in the order it appears:
 - **`DEMO_VIDEO_URL`**: the demo video. Paste any YouTube link (`youtube.com/watch?v=…`, `youtu.be/…` or a share link). Until it's set, the hub shows a "Demo video coming soon" frame. The YouTube player only loads when someone presses play.
 - **`DRIVE_URL`**: your Google Drive folder. The "Open the Google Drive" buttons appear once it's set.
 - **`ENTRY`** and **`HUB`**: the gate's headline and line, and the hub's intro.
-- **`KEY_POINTS`**: the six cards.
+- **`KEY_POINTS`**: the key point cards (also the one-pager's "What endo does" list).
 - **`BRAND_COLOURS`**, **`LOGO_FILES`**: the brand kit.
 - **`ONE_PAGER`**: the one-page summary. Its feature list reuses the key point titles, and `featuredIn` picks the press article it shows (Sports Business Journal). After changing it, rebuild the PDF (below).
 - **`INTRO_STEPS`**, **`INTRO_TEMPLATE`**, **`INTRO_TEXT`**, **`INTRO_SUBJECT`**: how to make an intro. "Open in email" starts an email with that subject and template, copying Mike.

@@ -98,7 +98,7 @@
 .watch:hover { color: var(--ink); }
 
 /* ---------- Key points ---------- */
-.points { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; }
+.points { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; list-style: none; }
 .points li { padding: 22px 22px 24px; border: 1px solid var(--line); border-radius: 24px; background: #fff; transition: border-color 200ms ease, transform 200ms ease; }
 .points li:hover { border-color: #c6cfdc; transform: translateY(-2px); }
 .points h3 { margin: 0; font-size: 1.22rem; font-weight: 560; letter-spacing: -.03em; line-height: 1.25; }
