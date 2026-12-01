@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import {
-  BRAND_COLOURS, BRAND_KIT_ZIP, COMPANY_LINKEDIN, CONTACTS, DEMO_VIDEO_URL, DRIVE_URL, FAQ, HUB, INTRO_STEPS, INTRO_SUBJECT, INTRO_TEMPLATE, INTRO_TEXT,
-  KEY_POINTS, LOGO_FILES, ONE_PAGER_PDF, PRESS_ORDER,
+  COMPANY_LINKEDIN, CONTACTS, DEMO_VIDEO_URL, DRIVE_URL, FAQ, HUB, INTRO_STEPS, INTRO_SUBJECT, INTRO_TEMPLATE, INTRO_TEXT,
+  KEY_POINTS, ONE_PAGER_PDF, PRESS_ORDER,
 } from "@/content/partners";
 import { PRESS } from "@/lib/press";
 import { TESTIMONIALS } from "@/lib/proof";
@@ -29,7 +29,6 @@ const SECTIONS = [
   { id: "intro", label: "Make an intro" },
   { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
-  { id: "brand-kit", label: "Brand kit" },
 ] as const;
 
 // The press list in the order set in content/partners.ts; any outlet not listed there follows, newest first.
@@ -242,47 +241,6 @@ export default function PartnersPage() {
               </li>
             </ul>
             <DriveLink className={styles.secondary} />
-          </section>
-
-          <section id="brand-kit" className={styles.section} aria-labelledby="brand-kit-heading">
-            <SectionHead id="brand-kit-heading" index={7} title="Brand kit">Logos and colours for decks, intros and anything else you share. Always write endo in lowercase.</SectionHead>
-            <div className={styles.kitActions}>
-              <a className={styles.primary} href={`/resources/${BRAND_KIT_ZIP}`} download>Download all <span aria-hidden="true">↓</span></a>
-              <DriveLink className={styles.secondary} />
-            </div>
-            <ul className={styles.logos}>
-              {LOGO_FILES.map((logo) => (
-                <li key={logo.file}>
-                  <div className={styles.logoTile} style={{ background: logo.background }}>
-                    <Image src={`/resources/${logo.file}`} alt={`endo logo, ${logo.name.toLowerCase()}`} width={logo.width} height={logo.height} sizes="320px" />
-                  </div>
-                  <div className={styles.logoMeta}>
-                    <span>{logo.name}</span>
-                    <a href={`/resources/${logo.file}`} download>PNG <span aria-hidden="true">↓</span></a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <ul className={styles.swatches}>
-              {BRAND_COLOURS.map((colour) => (
-                <li key={colour.hex}>
-                  <CopyButton
-                    className={styles.swatch}
-                    text={colour.hex}
-                    copiedLabel="Copied"
-                    label={
-                      <>
-                        <i style={{ background: colour.hex }} aria-hidden="true" />
-                        <b>{colour.name}</b>
-                        <code>{colour.hex}</code>
-                        <small>{colour.use}</small>
-                      </>
-                    }
-                  />
-                </li>
-              ))}
-            </ul>
-            <p className={styles.note}>Click a colour to copy its hex code.</p>
           </section>
         </main>
       </PartnerGate>

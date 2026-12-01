@@ -73,7 +73,7 @@
 .primary:hover { border-color: var(--blue); background: var(--blue); }
 .secondary { border: 1px solid var(--line); background: #fff; color: var(--ink); }
 .secondary:hover { border-color: #c6cfdc; }
-.primary:focus-visible, .secondary:focus-visible, .swatch:focus-visible, .poster:focus-visible { outline: 3px solid rgb(75 124 209 / 45%); outline-offset: 3px; }
+.primary:focus-visible, .secondary:focus-visible, .poster:focus-visible { outline: 3px solid rgb(75 124 209 / 45%); outline-offset: 3px; }
 .kitActions { margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- Demo ---------- */
@@ -103,25 +103,6 @@
 .points li:hover { border-color: #c6cfdc; transform: translateY(-2px); }
 .points h3 { margin: 0; font-size: 1.22rem; font-weight: 560; letter-spacing: -.03em; line-height: 1.25; }
 .points p { margin: 12px 0 0; color: var(--muted); font-size: .96rem; line-height: 1.55; }
-
-/* ---------- Brand kit ---------- */
-.logos { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; list-style: none; }
-.logoTile { height: 136px; padding: 22px; display: grid; border: 1px solid var(--line); border-radius: 20px; place-items: center; }
-.logoTile img { width: auto; max-width: 100%; max-height: 72px; height: auto; object-fit: contain; }
-.logoMeta { margin-top: 10px; padding-inline: 4px; display: flex; justify-content: space-between; align-items: center; font-size: .88rem; }
-.logoMeta span { color: var(--ink); font-weight: 560; }
-.logoMeta a { color: var(--blue); font-weight: 600; text-decoration: none; }
-.logoMeta a:hover { text-decoration: underline; }
-.swatches { margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; list-style: none; }
-.swatch { width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: copy; transition: border-color 200ms ease; }
-.swatch:hover { border-color: #c6cfdc; }
-.swatch > span { display: grid; }
-.swatch i { height: 72px; display: block; }
-.swatch b, .swatch code, .swatch small { padding-inline: 18px; }
-.swatch b { padding-top: 14px; font-size: .95rem; font-weight: 600; }
-.swatch code { margin-top: 2px; color: var(--ink); font-family: var(--font-geist-mono), monospace; font-size: .9rem; }
-.swatch small { padding-bottom: 16px; color: var(--muted); font-size: .8rem; }
-.swatch[data-copied] > span { min-height: 166px; padding: 18px; place-items: center; color: var(--blue); font-weight: 600; }
 
 /* ---------- One-pager ---------- */
 .onePager { max-width: 860px; margin: 0 auto; padding: clamp(24px, 4vw, 44px); border: 1px solid var(--line); border-radius: 28px; background: #fff; box-shadow: 0 30px 80px rgb(7 20 38 / 8%); }
@@ -233,7 +214,6 @@
   .entryMain { grid-template-columns: 1fr; }
   .entryBody { padding-bottom: 8px; }
   .points, .steps { grid-template-columns: 1fr 1fr; }
-  .swatches { grid-template-columns: 1fr 1fr; }
   .quotes, .press, .contacts { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
@@ -256,9 +236,6 @@
   .steps li { display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; align-items: center; }
   .steps h3 { margin: 0; }
   .steps p { grid-column: 2; margin-top: 6px; }
-  .logos { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .logoTile { height: 96px; padding: 14px; }
-  .logoMeta { flex-direction: column; align-items: flex-start; gap: 2px; font-size: .84rem; }
   .codeForm input { min-height: 52px; }
 }
 

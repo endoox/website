@@ -40,25 +40,6 @@ export const KEY_POINTS = [
   { title: "Every talent gets a profile, so they always have transparency.", body: "Talent can log into their own profile to see their deals, pipeline and payments." },
 ] as const;
 
-// The brand colours, as used in the logo and across endodeals.com.
-export const BRAND_COLOURS = [
-  { name: "Ink", hex: "#2B2B2B", use: "Wordmark and text" },
-  { name: "endo blue", hex: "#4B7CD1", use: "Primary accent" },
-  { name: "Deep navy", hex: "#242D6D", use: "Dark backgrounds" },
-  { name: "Sky", hex: "#8FB8EA", use: "Highlights" },
-] as const;
-
-// Files in public/resources. `background` is the tile colour each one is shown on.
-export const LOGO_FILES = [
-  { name: "Full colour", file: "endo-logo-full-colour.png", background: "#FFFFFF", width: 2826, height: 1214 },
-  { name: "Full colour, reversed", file: "endo-logo-full-colour-reversed.png", background: "#242D6D", width: 2826, height: 1214 },
-  { name: "Black", file: "endo-logo-black.png", background: "#F5F7FA", width: 2826, height: 1214 },
-  { name: "White", file: "endo-logo-white.png", background: "#2B2B2B", width: 2826, height: 1214 },
-  { name: "Icon", file: "endo-icon.png", background: "#F5F7FA", width: 2161, height: 2161 },
-] as const;
-// Built from LOGO_FILES on every dev start and build (scripts/build-partner-kit.mjs).
-export const BRAND_KIT_ZIP = "endo-brand-kit.zip";
-
 // Press cards in the Proof section, in this order, by outlet name as written in lib/press.ts.
 // Outlets not listed here follow, newest first.
 export const PRESS_ORDER = ["Sports Business Journal", "BetaKit", "PressBeta", "Dealroom"] as const;
