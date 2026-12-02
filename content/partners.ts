@@ -19,7 +19,8 @@ export const DEMO_VIDEO_URL = "https://www.loom.com/share/55667ee808df4d9a9bb2d7
 export const DEMO_VIDEO_RATIO = 1 / 0.5072916666666667;
 // Crops the video to the endo app, hiding the meeting window around it: how much to cut from each
 // side, as a percent of the video's width (left, right) or height (top, bottom). Set all to 0 for none.
-export const DEMO_VIDEO_CROP = { top: 3.4, right: 9.6, bottom: 18, left: 8.2 };
+// Keep bottom at 10.5 or less, or Loom's playback bar (play, skip, speed, fullscreen) gets cut off.
+export const DEMO_VIDEO_CROP = { top: 3.4, right: 9.6, bottom: 10.5, left: 8.2 };
 // A Google Drive folder with the full partner material. Leave blank to hide the Drive buttons.
 export const DRIVE_URL = "";
 // endo's company page, linked under the contact cards.
