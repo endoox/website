@@ -4,6 +4,12 @@
 // Leave out `image` to show the endo logo instead.
 export const PRESS: { title: string; date: string; outlet: string; href: string; image?: string }[] = [
   {
+    title: "The software empowering modern sports agents",
+    date: "2026-11-30",
+    outlet: "Morrissette Entrepreneurship",
+    href: "https://entrepreneurship.uwo.ca/news/2026/11/the-software-empowering-modern-sports-agents/",
+  },
+  {
     title: "Toronto Startup endo is Transforming How Sports Agencies Manage Athlete Endorsements",
     date: "2026-10-18",
     outlet: "PressBeta",
