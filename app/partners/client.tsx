@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { DEMO_VIDEO_RATIO, ENTRY, PARTNER_CODES } from "@/content/partners";
+import { DEMO_VIDEO_CROP, DEMO_VIDEO_RATIO, ENTRY, PARTNER_CODES } from "@/content/partners";
 import type { Video } from "./video";
 import styles from "./partners.module.css";
 
@@ -150,16 +150,30 @@ export function CopyButton({ text, label, copiedLabel = "Copied", className }: {
   );
 }
 
+// The crop as sizes: the frame keeps only the kept part of the video, and the player is enlarged and
+// shifted so that part fills it.
+const kept = { width: 1 - (DEMO_VIDEO_CROP.left + DEMO_VIDEO_CROP.right) / 100, height: 1 - (DEMO_VIDEO_CROP.top + DEMO_VIDEO_CROP.bottom) / 100 };
+const frameRatio = (DEMO_VIDEO_RATIO * kept.width) / kept.height;
+const croppedPlayer = {
+  width: `${100 / kept.width}%`,
+  height: `${100 / kept.height}%`,
+  left: `${-DEMO_VIDEO_CROP.left / kept.width}%`,
+  top: `${-DEMO_VIDEO_CROP.top / kept.height}%`,
+  right: "auto",
+  bottom: "auto",
+};
+
 // The demo: our own poster frame, and the Loom or YouTube player only once it's clicked.
 export function DemoVideo({ video }: { video: Video | null }) {
   const [playing, setPlaying] = useState(false);
 
   return (
     <div className={styles.video}>
-      <div className={styles.player} style={video ? { aspectRatio: DEMO_VIDEO_RATIO } : undefined}>
+      <div className={styles.player} style={video ? { aspectRatio: frameRatio } : undefined}>
         {playing ? (
           <iframe
             src={video?.embed}
+            style={croppedPlayer}
             title="endo product demo"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture"
             allowFullScreen

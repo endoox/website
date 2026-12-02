@@ -17,6 +17,9 @@ export const DEMO_VIDEO_URL = "https://www.loom.com/share/55667ee808df4d9a9bb2d7
 // The video's shape, width ÷ height, so the frame fits it with no black bars. Loom's embed code gives
 // it as padding-bottom: 50.729% (1 ÷ 0.50729 ≈ 1.97). A standard 16:9 video is 16 / 9.
 export const DEMO_VIDEO_RATIO = 1 / 0.5072916666666667;
+// Crops the video to the endo app, hiding the meeting window around it: how much to cut from each
+// side, as a percent of the video's width (left, right) or height (top, bottom). Set all to 0 for none.
+export const DEMO_VIDEO_CROP = { top: 6.7, right: 14, bottom: 21.2, left: 12.5 };
 // A Google Drive folder with the full partner material. Leave blank to hide the Drive buttons.
 export const DRIVE_URL = "";
 // endo's company page, linked under the contact cards.
