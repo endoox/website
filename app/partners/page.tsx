@@ -11,7 +11,7 @@ import pageStyles from "../page.module.css";
 import { CopyButton, DemoVideo, Greeting, PartnerGate, SectionNav } from "./client";
 import { OnePager } from "./one-pager";
 import styles from "./partners.module.css";
-import { watchUrl, youtubeId } from "./youtube";
+import { parseVideo } from "./video";
 
 // endo partners: the hub for people who introduce agencies to endo. Not linked from the main site,
 // not in the sitemap and kept out of search. All copy and links live in content/partners.ts.
@@ -61,7 +61,7 @@ function SectionHead({ id, index, title, children }: { id: string; index: number
 }
 
 export default function PartnersPage() {
-  const videoId = youtubeId(DEMO_VIDEO_URL);
+  const video = parseVideo(DEMO_VIDEO_URL);
 
   return (
     <div className={`${pageStyles.page} ${styles.partners}`}>
@@ -89,8 +89,8 @@ export default function PartnersPage() {
               <li>
                 <h3>Demo video</h3>
                 <p>A walkthrough of endo to send an agency.</p>
-                {videoId ? (
-                  <CopyButton className={styles.primary} text={watchUrl(videoId)} label="Copy video link" copiedLabel="Link copied" />
+                {video ? (
+                  <CopyButton className={styles.primary} text={video.watch} label="Copy video link" copiedLabel="Link copied" />
                 ) : (
                   <button className={styles.primary} type="button" disabled>Video link coming soon</button>
                 )}
@@ -113,7 +113,7 @@ export default function PartnersPage() {
 
           <section id="demo" className={styles.section} aria-labelledby="demo-heading">
             <h2 id="demo-heading" className={styles.visuallyHidden}>Demo</h2>
-            <DemoVideo videoId={videoId} />
+            <DemoVideo video={video} />
           </section>
 
           <section id="key-points" className={styles.section} aria-labelledby="key-points-heading">

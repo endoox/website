@@ -43,7 +43,7 @@ export const PARTNER_CODES = [
 
 Everything on the page is in `content/partners.ts`, in the order it appears:
 
-- **`DEMO_VIDEO_URL`**: the demo video. Paste any YouTube link (`youtube.com/watch?v=…`, `youtu.be/…` or a share link). Until it's set, the hub shows a "Demo video coming soon" frame. The YouTube player only loads when someone presses play.
+- **`DEMO_VIDEO_URL`** and **`DEMO_VIDEO_RATIO`**: the demo video, as a Loom share link (`loom.com/share/…`) or any YouTube link, and its shape (width ÷ height) so the frame fits it. Until a link is set, the hub shows a "Demo video coming soon" frame. The player only loads when someone presses play.
 - **`DRIVE_URL`**: your Google Drive folder. The "Open the Google Drive" buttons appear once it's set.
 - **`ENTRY`** and **`HUB`**: the gate's headline and line, and the hub's intro.
 - **`KEY_POINTS`**: the key point cards (also the one-pager's "What endo does" list).

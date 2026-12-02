@@ -11,9 +11,12 @@ export const PARTNER_CODES: { code: string; partnerName: string }[] = [
 ];
 
 // ---------- Links ----------
-// The demo video, as any YouTube link: youtube.com/watch?v=…, youtu.be/… or a share link.
-// Leave blank to show a "coming soon" frame in its place.
-export const DEMO_VIDEO_URL = "";
+// The demo video, as a Loom share link (loom.com/share/…) or any YouTube link. Leave blank to show a
+// "coming soon" frame in its place.
+export const DEMO_VIDEO_URL = "https://www.loom.com/share/55667ee808df4d9a9bb2d7c6b0f2efa5";
+// The video's shape, width ÷ height, so the frame fits it with no black bars. Loom's embed code gives
+// it as padding-bottom: 50.729% (1 ÷ 0.50729 ≈ 1.97). A standard 16:9 video is 16 / 9.
+export const DEMO_VIDEO_RATIO = 1 / 0.5072916666666667;
 // A Google Drive folder with the full partner material. Leave blank to hide the Drive buttons.
 export const DRIVE_URL = "";
 // endo's company page, linked under the contact cards.
@@ -29,7 +32,7 @@ export const ENTRY = {
 
 // ---------- Hub ----------
 export const HUB = {
-  intro: "Everything you need to talk about endo and introduce an agency: the demo, the story, the brand files and how to make the intro.",
+  intro: "Everything you need to talk about endo and introduce an agency: the demo, the story and how to make the intro.",
 };
 
 // The key point cards, in plain agent language. The supporting lines come from the site.

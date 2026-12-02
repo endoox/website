@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { ENTRY, PARTNER_CODES } from "@/content/partners";
-import { embedUrl, watchUrl } from "./youtube";
+import { DEMO_VIDEO_RATIO, ENTRY, PARTNER_CODES } from "@/content/partners";
+import type { Video } from "./video";
 import styles from "./partners.module.css";
 
 const STORAGE_KEY = "endo-partner-code";
@@ -150,24 +150,24 @@ export function CopyButton({ text, label, copiedLabel = "Copied", className }: {
   );
 }
 
-// The demo: our own poster frame, and the YouTube player only once it's clicked.
-export function DemoVideo({ videoId }: { videoId: string }) {
+// The demo: our own poster frame, and the Loom or YouTube player only once it's clicked.
+export function DemoVideo({ video }: { video: Video | null }) {
   const [playing, setPlaying] = useState(false);
 
   return (
     <div className={styles.video}>
-      <div className={styles.player}>
+      <div className={styles.player} style={video ? { aspectRatio: DEMO_VIDEO_RATIO } : undefined}>
         {playing ? (
           <iframe
-            src={embedUrl(videoId)}
+            src={video?.embed}
             title="endo product demo"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture"
             allowFullScreen
           />
         ) : (
-          <button className={styles.poster} type="button" onClick={() => setPlaying(true)} disabled={!videoId} aria-label={videoId ? "Play the endo product demo" : undefined}>
+          <button className={styles.poster} type="button" onClick={() => setPlaying(true)} disabled={!video} aria-label={video ? "Play the endo product demo" : undefined}>
             <Image src="/hero/hero-devices.png" alt="" width={3000} height={1770} sizes="(max-width: 1180px) 100vw, 1120px" />
-            {videoId ? (
+            {video ? (
               <span className={styles.play} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
             ) : (
               <span className={styles.soon}>Demo video coming soon</span>
@@ -175,10 +175,10 @@ export function DemoVideo({ videoId }: { videoId: string }) {
           </button>
         )}
       </div>
-      {videoId && (
+      {video && (
         <div className={styles.videoLinks}>
-          <CopyButton className={styles.copyLink} text={watchUrl(videoId)} label="Copy link" copiedLabel="Link copied" />
-          <a className={styles.watch} href={watchUrl(videoId)} target="_blank" rel="noreferrer">Watch on YouTube ↗</a>
+          <CopyButton className={styles.copyLink} text={video.watch} label="Copy link" copiedLabel="Link copied" />
+          <a className={styles.watch} href={video.watch} target="_blank" rel="noreferrer">Watch on {video.watch.includes("loom.com") ? "Loom" : "YouTube"} ↗</a>
         </div>
       )}
     </div>
