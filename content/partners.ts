@@ -62,7 +62,7 @@ export const ONE_PAGER = {
   about: "endo is the software behind modern sports agencies. We give agents the tools to run their whole business, and the numbers to show what their talent is really worth.",
   // The headline numbers.
   stats: [
-    { value: "$25M+", label: "in endorsement deals managed on endo" },
+    { value: "$15.5M+", label: "in endorsement deals managed on endo" },
     { value: "48", label: "leagues represented across our partner agencies" },
     { value: "10–15", label: "hours saved per week using endo" },
   ],

@@ -118,7 +118,7 @@
 .opFeatures li { position: relative; padding-left: 22px; font-size: .96rem; line-height: 1.45; }
 .opFeatures li::before { position: absolute; top: .45em; left: 0; width: 8px; height: 8px; border-radius: 2px; background: var(--blue); content: ""; }
 .opStats { margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
-.opStats div { padding: 16px 16px 16px 0; display: flex; flex-direction: column-reverse; gap: 6px; }
+.opStats div { padding: 16px 16px 16px 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
 .opStats div + div { padding-left: 18px; border-left: 1px solid var(--line); }
 .opStats dd { margin: 0; color: var(--blue-deep); font-size: 2rem; font-weight: 600; letter-spacing: -.04em; }
 .opStats dt { color: var(--muted); font-size: .84rem; line-height: 1.4; }
