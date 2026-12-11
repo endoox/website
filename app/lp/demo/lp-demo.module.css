@@ -8,7 +8,7 @@ main.page { max-width: 1440px; padding-top: 40px; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 28px; }
 /* Product and call details on the left, form on the right. */
 .layout > :first-child { grid-column: 2; grid-row: 1; }
-.side { position: sticky; top: 112px; grid-column: 1; grid-row: 1; margin-top: 48px; display: grid; gap: 20px; }
+.side { position: sticky; top: 112px; grid-column: 1; grid-row: 1; margin-top: 0; display: grid; gap: 20px; }
 .devices img { width: 100%; height: auto; display: block; }
 /* The column already sticks; the booking page's aside sticks on its own. */
 .aside { position: static; margin-top: 0; }

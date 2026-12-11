@@ -98,15 +98,19 @@ export function BookFlow({ initialInterest, fixedInterest }: { initialInterest: 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // Sits inside the top of whichever card is showing.
+  const steps = (
+    <ol className={styles.steps} aria-label="Booking steps">
+      <li data-state={step === "details" ? "current" : "done"}><span>1</span>Your details</li>
+      <li data-state={step === "time" ? "current" : step === "booked" ? "done" : undefined}><span>2</span>{valuationOnly ? "Pick a time (optional)" : "Pick a time"}</li>
+    </ol>
+  );
+
   return (
     <div className={styles.flow}>
-      <ol className={styles.steps} aria-label="Booking steps">
-        <li data-state={step === "details" ? "current" : "done"}><span>1</span>Your details</li>
-        <li data-state={step === "time" ? "current" : step === "booked" ? "done" : undefined}><span>2</span>{valuationOnly ? "Pick a time (optional)" : "Pick a time"}</li>
-      </ol>
-
       {step === "details" ? (
         <form className={styles.card} onSubmit={onSubmit}>
+          {steps}
           <div className={styles.grid}>
             <label>First name<input name="firstName" autoComplete="given-name" required /></label>
             <label>Last name<input name="lastName" autoComplete="family-name" required /></label>
@@ -167,6 +171,7 @@ export function BookFlow({ initialInterest, fixedInterest }: { initialInterest: 
         </form>
       ) : (
         <div className={`${styles.card} ${styles.calendarCard}`}>
+          {steps}
           <p className={styles.calendarIntro}>
             {valuationOnly
               ? step === "booked"
