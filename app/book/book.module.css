@@ -16,6 +16,7 @@
 .host span { color: var(--muted); font-size: .88rem; }
 .duration { margin: 18px 0 0; padding: 6px 12px; display: inline-block; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: .82rem; font-weight: 560; }
 .aside h2 { margin: 26px 0 12px; color: var(--ink); font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
+.aside h2:first-child { margin-top: 0; }
 .aside ul { margin: 0; padding: 0; display: grid; gap: 12px; list-style: none; }
 .aside li { position: relative; padding-left: 26px; color: #4c5563; font-size: .92rem; line-height: 1.45; }
 .aside li::before { position: absolute; top: 2px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: #e6eefb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%234b7cd1' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 10px no-repeat; content: ""; }
