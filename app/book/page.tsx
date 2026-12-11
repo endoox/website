@@ -7,7 +7,7 @@ import styles from "./book.module.css";
 import { shareMetadata } from "@/lib/share-metadata";
 
 const title = "Book a demo · endo";
-const description = "Book a 30-minute call with endo’s co-founder. See endo with your roster in mind, or get a deal valued.";
+const description = "Book a 30-minute call with an endo expert. See endo with your roster in mind, or get a deal valued.";
 
 export const metadata: Metadata = {
   title,
