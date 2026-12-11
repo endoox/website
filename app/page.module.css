@@ -482,7 +482,7 @@
 .testimonialLink span { transition: transform 160ms ease; }
 .testimonialLink:hover span { transform: translateX(3px); }
 .testimonialPerson { display: flex; align-items: flex-start; gap: 14px; }
-.testimonialInitials { width: 42px; height: 42px; flex: none; display: grid; border-radius: 50%; background: #e5e8ef; color: var(--blue); font-size: .78rem; font-weight: 520; place-items: center; }
+.testimonialPhoto { width: 42px; height: 42px; flex: none; border-radius: 50%; object-fit: cover; filter: grayscale(1); }
 .testimonialPerson > div { display: flex; flex-direction: column; gap: 2px; }
 .testimonialPerson strong { color: var(--ink); font-size: .9rem; font-weight: 560; }
 .testimonialPerson > div > span { color: #6f7783; font-size: .8rem; line-height: 1.4; }
