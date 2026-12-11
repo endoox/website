@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { CALL_COVERS, INTERESTS } from "@/lib/contact";
 import pageStyles from "../page.module.css";
 import { DemoButton, SiteFooter, SiteHeader } from "../site-chrome";
@@ -8,7 +7,7 @@ import styles from "./book.module.css";
 import { shareMetadata } from "@/lib/share-metadata";
 
 const title = "Book a demo · endo";
-const description = "Book a 30-minute call with endo’s co-founder. See endo with your roster in mind, or get a deal valued.";
+const description = "Book a 30-minute call with the endo team. See endo with your roster in mind, or get a deal valued.";
 
 export const metadata: Metadata = {
   title,
@@ -38,15 +37,6 @@ export default async function BookPage({ searchParams }: PageProps<"/book">) {
         <div className={styles.layout}>
           <BookFlow initialInterest={initialInterest} />
           <aside className={styles.aside} aria-label="About the call">
-            <div className={styles.host}>
-              <span className={styles.avatar}><Image src="/team/michael-boushy-headshot.png" alt="" width={184} height={184} sizes="112px" /></span>
-              <div>
-                <p>You’ll meet</p>
-                <b>Michael Boushy</b>
-                <span>Co-founder & CEO</span>
-              </div>
-            </div>
-            <p className={styles.duration}>30-minute video call</p>
             <h2>What we’ll cover</h2>
             <ul>
               {CALL_COVERS[initialInterest].map((item) => <li key={item}>{item}</li>)}

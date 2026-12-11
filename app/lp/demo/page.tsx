@@ -55,15 +55,6 @@ export default function LpDemoPage() {
               />
             </div>
             <aside className={`${bookStyles.aside} ${styles.aside}`} aria-label="About the call">
-              <div className={bookStyles.host}>
-                <span className={bookStyles.avatar}><Image src="/team/michael-boushy-headshot.png" alt="" width={184} height={184} sizes="112px" /></span>
-                <div>
-                  <p>You’ll meet</p>
-                  <b>Michael Boushy</b>
-                  <span>Co-founder & CEO</span>
-                </div>
-              </div>
-              <p className={bookStyles.duration}>30-minute video call</p>
               <h2>What we’ll cover</h2>
               <ul>
                 {CALL_COVERS.Demo.map((item) => <li key={item}>{item}</li>)}
