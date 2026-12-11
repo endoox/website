@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CALENDLY_URL } from "@/lib/contact";
@@ -56,11 +55,7 @@ export function BookingWidget() {
       <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="booking-widget-title" onClick={(event) => event.target === event.currentTarget && close()}>
         <div className={styles.panel}>
           <header className={styles.head}>
-            <span className={styles.avatar}><Image src="/team/michael-boushy-headshot.png" alt="" width={184} height={184} sizes="112px" /></span>
-            <div>
-              <h2 id="booking-widget-title">Pick a time</h2>
-              <p>Michael Boushy · Co-founder & CEO · 30-minute demo</p>
-            </div>
+            <h2 id="booking-widget-title">Pick a time</h2>
             <button className={styles.close} type="button" onClick={close} aria-label="Close">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>
