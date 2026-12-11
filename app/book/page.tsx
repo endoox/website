@@ -26,7 +26,7 @@ export default async function BookPage({ searchParams }: PageProps<"/book">) {
       <SiteHeader />
 
       <main id="top" className={styles.book}>
-        <header className={styles.head}>
+        <header className={`${styles.head} ${styles.oneLine}`}>
           <h1>{valuation ? "Get your next deal valued." : "See endo with your roster in mind."}</h1>
           <p>
             {valuation
