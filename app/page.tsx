@@ -10,6 +10,7 @@ import { LogoTrack } from "./logo-track";
 import { TransparentVideo } from "./product-demo-media";
 import { DemoButton, SiteFooter, SiteHeader } from "./site-chrome";
 import { JsonLd, SOFTWARE } from "./structured-data";
+import { TestimonialGrid } from "./testimonial-grid";
 import { Wordmark } from "./wordmark";
 
 // box = display size in px (scaled down on mobile). flat preserves tones in detailed marks.
@@ -188,12 +189,15 @@ export default function Home() {
         </section>
 
         <section id="testimonials" className={styles.testimonials} aria-labelledby="testimonials-heading">
-          <h2 id="testimonials-heading" className={`${styles.testimonialsHeading} ${styles.scrollReveal}`} data-scroll-reveal>
-            Don’t take our word for it, <span>take it from agencies using endo every day.</span>
-          </h2>
-          <div className={styles.testimonialGrid}>
+          <TestimonialGrid
+            heading={
+              <h2 id="testimonials-heading" className={`${styles.testimonialsHeading} ${styles.scrollReveal}`} data-scroll-reveal>
+                Don’t take our word for it, <span>take it from agencies using endo every day.</span>
+              </h2>
+            }
+          >
             {TESTIMONIALS.map((testimonial) => <TestimonialCard testimonial={testimonial} key={testimonial.name} />)}
-          </div>
+          </TestimonialGrid>
         </section>
 
         <LeagueCoverage />
