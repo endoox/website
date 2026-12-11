@@ -142,10 +142,10 @@ export default function Home() {
             data-scroll-drift="20"
           >
             <Image
-              src="/hero/hero-devices.webp"
+              src="/hero/hero-dashboard.webp"
               alt="endo on a laptop and a phone: the agency home dashboard with commission collected, contracted value and deals, a news feed with roster sentiment, the upcoming schedule, and the same dashboard in the mobile app"
-              width={1479}
-              height={768}
+              width={2000}
+              height={1040}
               sizes="(max-width: 760px) 100vw, 1200px"
               priority
             />
