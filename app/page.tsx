@@ -11,7 +11,6 @@ import { TransparentVideo } from "./product-demo-media";
 import { DemoButton, SiteFooter, SiteHeader } from "./site-chrome";
 import { JsonLd, SOFTWARE } from "./structured-data";
 import { Wordmark } from "./wordmark";
-import { TestimonialCarousel } from "./testimonial-carousel";
 
 // box = display size in px (scaled down on mobile). flat preserves tones in detailed marks.
 const TRUSTED_BY_LOGOS = [
@@ -40,43 +39,43 @@ const FEATURES = [
 const TESTIMONIALS = [
   {
     name: "Shelbi Kilcollins",
-    role: "Director of Marketing · Quartexx Management",
-    image: "/testimonials/shelbi-kilcollins.png",
+    role: "Director of Marketing, Quartexx Management",
+    story: "/customer-stories/quartexx-hockey",
     quote:
       "endo has anchored Quartexx's marketing efforts and has been key to our team's strategic growth. It's helped us streamline the high volume of administrative work that comes with endorsement deals, made our sales outreach more efficient and left us better prepared for negotiations. When we look back on our marketing wins in a few years, endo will be a big part of the 'why.'",
   },
   {
     name: "Tyler Wagner",
-    role: "Director of Marketing · Roy Sports Group",
-    image: "/testimonials/tyler-wagner.png",
+    role: "Director of Marketing, Roy Sports Group",
+    story: "/customer-stories/rsg-hockey",
     quote:
       "Instead of going into brand conversations with assumptions, we now have credible data to support our pricing. It gives us real leverage.",
   },
   {
     name: "Patrik Darabont",
-    role: "Founder & Principal · Tonbara Sports & Entertainment",
-    image: "/testimonials/patrik-darabont.png",
+    role: "Founder & Principal, Tonbara Sports & Entertainment",
+    story: "/customer-stories/tonbara",
     quote:
       "Representing athletes across a dozen sports means no two deals look alike. endo gives us one consistent, data-backed read on value across all of them.",
   },
   {
     name: "Drew Hardee",
-    role: "Vice President · KHG Sports Management",
-    image: "/testimonials/drew-hardee.png",
+    role: "Vice President, KHG Sports Management",
+    story: "/customer-stories/khg-sports-management",
     quote:
       "endo and the team there, have helped create a hub for our agency enhancing our processes to provide the highest level of service to our clients.",
   },
   {
     name: "Nic Métayer",
-    role: "Founder · Peak Athletes",
-    image: "/testimonials/nic-metayer.png",
+    role: "Founder, Peak Athletes",
+    story: "/customer-stories/peak-athletes",
     quote:
       "This wasn't off-the-shelf. It was built with us, around the way a modern sports agency actually works.",
   },
   {
     name: "Lander Cook",
-    role: "Co-Founder, CEO · Cook Stark Management",
-    image: "/testimonials/lander-cook.png",
+    role: "Co-Founder & CEO, Cook Stark Management",
+    story: "/customer-stories/cook-stark-management",
     quote:
       "endo has significantly streamlined our fast-growing business and made it easier to see the full picture without having to check multiple different places to reconcile schedules, values, or other information. The user interface is accessible and simple and it provides us with ways to track timelines and deliverables across our team of agents.",
   },
@@ -105,16 +104,20 @@ function TrustedBy() {
 }
 
 function TestimonialCard({ testimonial }: { testimonial: (typeof TESTIMONIALS)[number] }) {
+  const initials = testimonial.name.split(" ").map((part) => part[0]).join("");
   return (
     <article className={styles.testimonialCard}>
+      <blockquote>{testimonial.quote}</blockquote>
+      <Link className={styles.testimonialLink} href={testimonial.story}>
+        Read customer story<span aria-hidden="true">→</span>
+      </Link>
       <div className={styles.testimonialPerson}>
-        <Image src={testimonial.image} alt="" width={96} height={96} sizes="48px" />
+        <span className={styles.testimonialInitials} aria-hidden="true">{initials}</span>
         <div>
           <strong>{testimonial.name}</strong>
           <span>{testimonial.role}</span>
         </div>
       </div>
-      <blockquote>“{testimonial.quote}”</blockquote>
     </article>
   );
 }
@@ -180,15 +183,12 @@ export default function Home() {
         </section>
 
         <section id="testimonials" className={styles.testimonials} aria-labelledby="testimonials-heading">
-          <div
-            className={`${styles.sectionHeading} ${styles.scrollReveal}`}
-            data-scroll-reveal
-          >
-            <h2 id="testimonials-heading">In the agency’s words.</h2>
-          </div>
-          <TestimonialCarousel>
+          <h2 id="testimonials-heading" className={`${styles.testimonialsHeading} ${styles.scrollReveal}`} data-scroll-reveal>
+            Don’t take our word for it, <span>take it from agencies using endo every day.</span>
+          </h2>
+          <div className={styles.testimonialGrid}>
             {TESTIMONIALS.map((testimonial) => <TestimonialCard testimonial={testimonial} key={testimonial.name} />)}
-          </TestimonialCarousel>
+          </div>
         </section>
 
         <LeagueCoverage />
