@@ -27,7 +27,7 @@
 .quote figcaption { margin-top: 10px; color: var(--muted); font-size: .82rem; line-height: 1.4; }
 .quote figcaption b { color: var(--ink); font-weight: 600; }
 
-.steps { margin: 0 0 28px; padding: 0; display: flex; justify-content: flex-end; gap: 28px; list-style: none; color: var(--muted); font-size: .92rem; font-weight: 520; }
+.steps { margin: 0 0 28px; padding: 0; display: flex; justify-content: flex-start; gap: 28px; list-style: none; color: var(--muted); font-size: .92rem; font-weight: 520; }
 .steps li { display: flex; align-items: center; gap: 10px; }
 .steps span { width: 28px; height: 28px; display: grid; border: 1px solid var(--line); border-radius: 50%; background: #fff; font-size: .82rem; place-items: center; }
 .steps li[data-state="current"] { color: var(--ink); }
