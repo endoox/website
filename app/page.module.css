@@ -473,11 +473,14 @@
 .testimonialsTop { margin-bottom: 56px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
 .testimonialsHeading { max-width: 620px; margin: 0; color: var(--ink); font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.18; }
 .testimonialsHeading span { display: block; color: #8a919c; }
-.testimonialGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 10px; }
+.testimonialGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 10px; }
 .testimonialGrid > * { margin-bottom: 10px; }
 /* Each card spans three rows of the grid (quote, link, person) so links and names line up across a row. */
 .testimonialCard { min-width: 0; grid-row: span 3; padding: 28px 24px 26px; display: grid; grid-template-rows: subgrid; gap: 0; border-radius: 8px; background: #f3f4f7; }
-.testimonialCard blockquote { margin: 0; color: var(--ink); font-size: .95rem; line-height: 1.6; }
+.testimonialCard blockquote { margin: 0; color: var(--ink); font-size: .88rem; line-height: 1.6; }
+/* Two wide cards across the top, four narrower ones below. */
+.testimonialFeatured { grid-column: span 2; padding: 32px 30px 30px; }
+.testimonialFeatured blockquote { font-size: 1rem; }
 .testimonialLink { margin: 36px 0 30px; display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; color: var(--blue); font-size: .9rem; font-weight: 520; text-decoration: none; }
 .testimonialLink:hover { color: var(--blue-deep); }
 .testimonialLink span { transition: transform 160ms ease; }
@@ -487,7 +490,7 @@
 .testimonialPerson > div { display: flex; flex-direction: column; gap: 2px; }
 .testimonialPerson strong { color: var(--ink); font-size: .9rem; font-weight: 560; }
 .testimonialPerson > div > span { color: #6f7783; font-size: .8rem; line-height: 1.4; }
-@media (max-width: 1000px) { .testimonialGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .testimonialGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .testimonialFeatured { grid-column: span 1; } }
 .testimonialNext { display: none; }
 /* Phones: one card at a time with the next one peeking in, swiped sideways or stepped with the button. */
 @media (max-width: 640px) {

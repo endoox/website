@@ -38,13 +38,24 @@ const FEATURES = [
 ] as const;
 
 const TESTIMONIALS = [
+  // The two longest quotes run wide across the top row on desktop.
   {
+    featured: true,
     name: "Shelbi Kilcollins",
     role: "Director of Marketing, Quartexx Management",
     image: "/testimonials/shelbi-kilcollins.png",
     story: "/customer-stories/quartexx-hockey",
     quote:
       "endo has anchored Quartexx's marketing efforts and has been key to our team's strategic growth. It's helped us streamline the high volume of administrative work that comes with endorsement deals, made our sales outreach more efficient and left us better prepared for negotiations. When we look back on our marketing wins in a few years, endo will be a big part of the 'why.'",
+  },
+  {
+    featured: true,
+    name: "Lander Cook",
+    role: "Co-Founder & CEO, Cook Stark Management",
+    image: "/testimonials/lander-cook.png",
+    story: "/customer-stories/cook-stark-management",
+    quote:
+      "endo has significantly streamlined our fast-growing business and made it easier to see the full picture without having to check multiple different places to reconcile schedules, values, or other information. The user interface is accessible and simple and it provides us with ways to track timelines and deliverables across our team of agents.",
   },
   {
     name: "Tyler Wagner",
@@ -78,14 +89,6 @@ const TESTIMONIALS = [
     quote:
       "This wasn't off-the-shelf. It was built with us, around the way a modern sports agency actually works.",
   },
-  {
-    name: "Lander Cook",
-    role: "Co-Founder & CEO, Cook Stark Management",
-    image: "/testimonials/lander-cook.png",
-    story: "/customer-stories/cook-stark-management",
-    quote:
-      "endo has significantly streamlined our fast-growing business and made it easier to see the full picture without having to check multiple different places to reconcile schedules, values, or other information. The user interface is accessible and simple and it provides us with ways to track timelines and deliverables across our team of agents.",
-  },
 ] as const;
 
 function TrustedBy() {
@@ -112,7 +115,7 @@ function TrustedBy() {
 
 function TestimonialCard({ testimonial }: { testimonial: (typeof TESTIMONIALS)[number] }) {
   return (
-    <article className={styles.testimonialCard}>
+    <article className={`${styles.testimonialCard} ${"featured" in testimonial ? styles.testimonialFeatured : ""}`}>
       <blockquote>{testimonial.quote}</blockquote>
       <Link className={styles.testimonialLink} href={testimonial.story}>
         Read customer story<span aria-hidden="true">→</span>
