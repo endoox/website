@@ -1,40 +1,30 @@
-import type { CSSProperties } from "react";
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { DEMO_URL } from "@/lib/contact";
 import { LeagueCoverage } from "./league-coverage";
 import styles from "./page.module.css";
-import { FeatureTour } from "./feature-tour";
+import { AiIcon } from "./ai-icons";
+import { EndodealsIntro } from "./endodeals-intro";
+import { FeatureTimeline } from "./feature-timeline";
+import { WordReveal } from "./word-reveal";
 import { HeroStats } from "./hero-stats";
-import { LogoTrack } from "./logo-track";
+import { HeroWalkthrough } from "./hero-walkthrough";
 import { TransparentVideo } from "./product-demo-media";
 import { DemoButton, SiteFooter, SiteHeader } from "./site-chrome";
 import { JsonLd, SOFTWARE } from "./structured-data";
 import { Wordmark } from "./wordmark";
 import { TestimonialCarousel } from "./testimonial-carousel";
+import { TrustedBy } from "./trusted-by";
 
-// box = display size in px (scaled down on mobile). flat preserves tones in detailed marks.
-const TRUSTED_BY_LOGOS = [
-  { name: "ORR Hockey Group", src: "/trusted-by/orr-hockey-group.png", width: 200, height: 200, box: [92, 92], flat: true },
-  { name: "RHSEVEN", src: "/trusted-by/rhseven-white.png", width: 280, height: 77, box: [150, 44] },
-  { name: "Envision Sports & Entertainment", src: "/trusted-by/envision-sports-entertainment.png", width: 300, height: 136, box: [140, 64], flat: true },
-  { name: "Quartexx Management", src: "/trusted-by/quartexx.png", width: 343, height: 115, box: [175, 62] },
-  { name: "Peak Athletes", src: "/trusted-by/peak-athletes.png", width: 1200, height: 1200, box: [82, 82] },
-  { name: "KHG Sports Management", src: "/trusted-by/khg-sports-management.png", width: 447, height: 447, box: [76, 76], flat: true },
-  { name: "Cook Stark Management", src: "/trusted-by/cook-stark.png", width: 200, height: 200, box: [100, 80], flat: true },
-  { name: "Oasis Sports Group", src: "/trusted-by/oasis-agency.png", width: 522, height: 464, box: [84, 74], flat: true },
-  { name: "US Sports Agency", src: "/trusted-by/us-sports-agency.png", width: 300, height: 300, box: [72, 72] },
-  { name: "Tonbara", src: "/trusted-by/tonbara-wordmark.png", width: 794, height: 183, box: [175, 46] },
-  { name: "RSG Hockey", src: "/trusted-by/rsg-hockey.png", width: 458, height: 93, box: [178, 62] },
-] as const;
 
+// Told in the order a deal happens (endodeals has its own section above, app/endodeals-intro.tsx). `cta` drops the mid-story demo card in after that step.
 const FEATURES = [
-  { id: "valuation", eyebrow: "endodeals valuation", title: "Fair market value, finally.", href: "/endo-deals" },
-  { id: "contracts", eyebrow: "Contract management", title: "Every agreement, term, and renewal in one place." },
-  { id: "roster", eyebrow: "Roster visibility", title: "See the whole business behind your roster." },
-  { id: "financials", eyebrow: "Financial tracking", title: "Know exactly what is paid, pending, and overdue." },
-  { id: "deliverables", eyebrow: "Deliverables & Social Analytics", title: "Every post delivered, approved, and measured." },
-  { id: "pipeline", eyebrow: "CRM and pipeline", title: "Turn every conversation into momentum." },
+  { id: "pipeline", eyebrow: "CRM and pipeline", title: "Turn every conversation into momentum.", body: "Every brand conversation, lead and follow-up for every athlete, tracked from the first email to the signed deal." },
+  { id: "contracts", eyebrow: "Contract management", title: "Every agreement, term, and renewal in one place.", body: "Terms, deliverables, payment schedules and renewal dates live with the deal, not in someone's inbox.", cta: true },
+  { id: "deliverables", eyebrow: "Deliverables & Social Analytics", title: "Every post delivered, approved, and measured.", body: "Know what's due, what's posted and what's approved, with the numbers that prove it to brands." },
+  { id: "financials", eyebrow: "Financial tracking", title: "Know exactly what is paid, pending, and overdue.", body: "See every payment as it lands, what's still owed, and the commission behind each one." },
+  { id: "roster", eyebrow: "Roster visibility", title: "See the whole business behind your roster.", body: "Every athlete's deals, earnings and obligations in one view, for the whole agency." },
 ] as const;
 
 const TESTIMONIALS = [
@@ -82,27 +72,6 @@ const TESTIMONIALS = [
   },
 ] as const;
 
-function TrustedBy() {
-  return (
-    <div className={styles.trusted} aria-label="Trusted by leading sports agencies">
-      <LogoTrack className={styles.logoTrack}>
-        {[0, 1].map((copy) => (
-          <div className={styles.logoRow} key={copy} aria-hidden={copy === 1 ? true : undefined}>
-            {TRUSTED_BY_LOGOS.map((logo) => (
-              <div
-                className={`${styles.logoItem} ${"flat" in logo ? styles.logoFlat : ""}`}
-                style={{ "--logo-w": `${logo.box[0]}px`, "--logo-h": `${logo.box[1]}px` } as CSSProperties}
-                key={logo.name}
-              >
-                <Image className={logo.name === "ORR Hockey Group" ? styles.logoOrr : logo.name === "Cook Stark Management" ? styles.logoCookStark : undefined} src={logo.src} alt={copy === 1 ? "" : logo.name} width={logo.width} height={logo.height} sizes="(max-width: 720px) 120px, 180px" loading="eager" />
-              </div>
-            ))}
-          </div>
-        ))}
-      </LogoTrack>
-    </div>
-  );
-}
 
 function TestimonialCard({ testimonial }: { testimonial: (typeof TESTIMONIALS)[number] }) {
   return (
@@ -116,6 +85,45 @@ function TestimonialCard({ testimonial }: { testimonial: (typeof TESTIMONIALS)[n
       </div>
       <blockquote>“{testimonial.quote}”</blockquote>
     </article>
+  );
+}
+
+// "Ask AI about endo": each button opens that assistant with the question already typed, pointed at
+// our public summary for AI tools (public/llms.txt).
+// Neutral on purpose: it names the site so the AI looks up the right "endo", but doesn't describe us.
+// The AI reads the site and public/llms.txt and draws its own conclusions.
+const ASK_AI_PROMPT = [
+  "What is endo (https://www.endodeals.com)?",
+  "",
+  "Look at the website and https://www.endodeals.com/llms.txt, then tell me in plain terms:",
+  "• What it does",
+  "• Who it's for",
+  "• Whether it would help my sports agency, and how",
+].join("\n");
+const ASK_AI = [
+  { name: "ChatGPT", href: (q: string) => `https://chatgpt.com/?hints=search&q=${q}` },
+  { name: "Claude", href: (q: string) => `https://claude.ai/new?q=${q}` },
+  { name: "Google AI", href: (q: string) => `https://www.google.com/search?udm=50&q=${q}` },
+  { name: "Perplexity", href: (q: string) => `https://www.perplexity.ai/search?q=${q}` },
+] as const;
+
+function AskAi() {
+  const q = encodeURIComponent(ASK_AI_PROMPT);
+  return (
+    <div className={`${styles.askAi} ${styles.scrollReveal}`} data-scroll-reveal>
+      <p className={styles.askAiLabel}>Don’t take our word for it. Ask AI about endo.</p>
+      <ul className={styles.askAiButtons}>
+        {ASK_AI.map((ai) => (
+          <li key={ai.name}>
+            <a href={ai.href(q)} target="_blank" rel="noopener" aria-label={`Ask ${ai.name} about endo (opens in a new tab)`}>
+              <AiIcon name={ai.name} />
+              {ai.name}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -137,49 +145,52 @@ export default function Home() {
             </p>
           </div>
           <TrustedBy />
-          <div
-            className={styles.heroProduct}
-            data-scroll-drift="20"
-          >
-            <Image
-              src="/hero/hero-devices.png"
-              alt="endo on a laptop and a phone: the agency home dashboard with the day's schedule, earned media, commissions and deals needing attention, and the mobile app's Today view"
-              width={3000}
-              height={1770}
-              sizes="(max-width: 760px) 100vw, 1200px"
-              priority
-            />
-          </div>
         </section>
 
+        <HeroWalkthrough label="A walkthrough of endo: one deal from a news story about a client to a paid commission" />
+
+        <EndodealsIntro />
+
         <section id="features" className={styles.featuresSection} aria-labelledby="features-heading">
-          <FeatureTour
-            heading={
-              <div className={`${styles.featuresHeading} ${styles.scrollReveal}`} data-scroll-reveal>
-                <h2 id="features-heading">Built for how agencies actually work.</h2>
-              </div>
-            }
-            features={FEATURES.map((feature) => ({ id: feature.id, label: feature.eyebrow.replace("endodeals ", "") }))}>
-            {FEATURES.map((feature, index) => {
-              return (
-                <article id={feature.id} className={styles.featureStory} key={feature.id} data-scroll-reveal data-feature-story data-active={index === 0 || undefined}>
+          <div className={styles.featuresHeading}>
+            <WordReveal id="features-heading" className={styles.featuresTitle} text="What if we just managed your whole admin, too?" />
+          </div>
+          <FeatureTimeline>
+            {FEATURES.map((feature, index) => (
+              <Fragment key={feature.id}>
+                <li
+                  id={feature.id}
+                  className={styles.featureStory}
+                  data-side={index % 2 ? "left" : "right"}
+                  data-scroll-reveal
+                >
                   <div className={styles.featureCopy}>
-                    <p><Wordmark text={feature.eyebrow} /></p>
+                    <p>
+                      <span className={styles.stepNumber}>{String(index + 1).padStart(2, "0")}</span>
+                      <Wordmark text={feature.eyebrow} />
+                    </p>
                     <h3>{feature.title}</h3>
-                    {"href" in feature && (
-                      <Link className={styles.featureLink} href={feature.href}>Learn more <span aria-hidden="true">→</span></Link>
-                    )}
+                    <p className={styles.featureBody}>{feature.body}</p>
                   </div>
-                  <div className={styles.featureVisual} data-scroll-drift={index % 2 ? "-14" : "14"}>
+                  <span className={styles.timelineNode} data-timeline-node aria-hidden="true" />
+                  <div className={styles.featureVisual}>
                     <TransparentVideo className={styles.featureVideo} name={feature.id} />
                   </div>
-                </article>
-              );
-            })}
-          </FeatureTour>
+                </li>
+                {"cta" in feature && (
+                  <li className={`${styles.timelineCta} ${styles.scrollReveal}`} data-scroll-reveal>
+                    <h3>Picturing your roster in endo?</h3>
+                    <p>See it with your own athletes and deals in a 30-minute demo.</p>
+                    <DemoButton className={styles.timelineCtaButton} label="Book a demo" />
+                  </li>
+                )}
+              </Fragment>
+            ))}
+          </FeatureTimeline>
         </section>
 
         <section id="testimonials" className={styles.testimonials} aria-labelledby="testimonials-heading">
+          <AskAi />
           <div
             className={`${styles.sectionHeading} ${styles.scrollReveal}`}
             data-scroll-reveal
@@ -199,7 +210,8 @@ export default function Home() {
           data-scroll-reveal
         >
           <div className={styles.impactHeading}>
-            <h2 id="impact-heading">Built around the business of athlete value.</h2>
+            <p>endo in numbers</p>
+            <h2 id="impact-heading">Built around the business of <span>athlete value.</span></h2>
           </div>
           <HeroStats />
           <DemoButton className={styles.impactButton} />

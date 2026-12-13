@@ -11,7 +11,7 @@
 .host { display: flex; align-items: center; gap: 14px; }
 .avatar { width: 56px; height: 56px; flex: none; overflow: hidden; border-radius: 50%; background: var(--sky); }
 .avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
-.host p { margin: 0 0 2px; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.host p { margin: 0 0 2px; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .01em; text-transform: lowercase; }
 .host b { display: block; color: var(--ink); font-size: 1.02rem; font-weight: 600; }
 .host span { color: var(--muted); font-size: .88rem; }
 .duration { margin: 18px 0 0; padding: 6px 12px; display: inline-block; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: .82rem; font-weight: 560; }

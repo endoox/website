@@ -1,0 +1,28 @@
+# endo
+
+> endo is the software behind modern sports agencies: one place to run endorsement deals from the first brand conversation to the final payment. It covers the deal pipeline, contracts, deliverables and social analytics, payments and commissions, roster visibility, and endodeals valuations.
+
+endo is built for sports agencies and the agents who manage athletes' endorsement and brand partnership business. It is based in Toronto, Canada, and was founded by Michael Boushy, Jack Lavorato and Anthony Baxter. Agencies using endo include ORR Hockey Group, RHSEVEN, Envision Sports & Entertainment, Quartexx Management, Peak Athletes, KHG Sports Management, Cook Stark Management, Oasis Sports Group, US Sports Agency, Tonbara and RSG Hockey.
+
+## What endo does
+
+- **CRM and pipeline:** every brand conversation, lead and follow-up for every athlete, tracked from the first email to the signed deal.
+- **endodeals valuation:** fair market value for an endorsement deal. Scores the talent, prices the full deal (not just the posts) and shows the brand why the talent fits. Each report includes a fair market range, the number to counter at and the walk-away point, the paid-media equivalent of each post, story, reel and video, and how the talent's audience lines up with the brand's. One report, back in 24 hours.
+- **Contract management:** terms, deliverables, payment schedules and renewal dates kept with each deal.
+- **Deliverables and social analytics:** what is due, posted and approved for each deal, with the performance numbers to show brands.
+- **Financial tracking:** what has been paid, what is pending and what is overdue, with the commission on each payment.
+- **Roster visibility:** every athlete's deals, earnings and obligations in one view across the agency.
+- **Mobile app:** the agency's day, deals and payments on the phone.
+
+## Pricing
+
+Per seat, for the people at the agency who use endo. Signing more athletes never raises the bill. Quotes are given on a demo call.
+
+## Links
+
+- [Home](https://www.endodeals.com/)
+- [endodeals valuations](https://www.endodeals.com/endo-deals)
+- [Customer stories](https://www.endodeals.com/customer-stories)
+- [About](https://www.endodeals.com/about)
+- [Press](https://www.endodeals.com/press)
+- [Book a demo](https://www.endodeals.com/book)

@@ -2,7 +2,7 @@
    "It's all on endo." creative below. */
 /* The site header already leaves a spacer above main, so this only adds a little more. */
 main.page { max-width: 1440px; padding-top: 40px; }
-.eyebrow { margin: 0 0 18px; color: var(--blue); font-size: .8rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow { margin: 0 0 18px; color: var(--blue); font-size: .8rem; font-weight: 650; letter-spacing: .01em; text-transform: lowercase; }
 .page h1 { max-width: 14ch; margin-inline: auto; color: var(--blue-deep); font-weight: 600; }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 28px; }

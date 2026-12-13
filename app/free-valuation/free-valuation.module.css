@@ -1,7 +1,7 @@
 /* Ad landing page: the booking page's styles (book.module.css), with the form and the valuation clip side by side. */
 /* The site header already leaves a spacer above main, so this only adds a little more. */
 main.page { max-width: 1440px; padding-top: 40px; }
-.eyebrow { margin: 0 0 18px; color: var(--blue); font-size: .8rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow { margin: 0 0 18px; color: var(--blue); font-size: .8rem; font-weight: 650; letter-spacing: .01em; text-transform: lowercase; }
 .page h1 { max-width: 15ch; margin-inline: auto; }
 /* Wider than the booking page's intro, which is a single short line. */
 .page > header > p:last-child { max-width: 620px; }
