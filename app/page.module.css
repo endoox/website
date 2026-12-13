@@ -205,10 +205,11 @@
   animation: hero-copy-in 720ms 80ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
-/* Hero: a pill pointing at endodeals, the headline with its second half in endo blue, and a demo button,
+/* Hero: an "as seen in SBJ" pill linking to the article, the headline with its second half in endo blue, and a demo button,
    so the top of the page has colour and somewhere to click before the logos. */
 .heroPill { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; padding: 6px 14px 6px 6px; border: 1px solid #e3e7ee; border-radius: 99px; background: #fff; color: var(--ink); font-size: .9rem; font-weight: 500; text-decoration: none; box-shadow: 0 6px 18px rgb(11 18 51 / 6%); animation: hero-copy-in 720ms cubic-bezier(.22, 1, .36, 1) both; transition: border-color 180ms ease, box-shadow 180ms ease; }
-.heroPill b { padding: 3px 9px; border-radius: 99px; background: var(--blue); color: #fff; font-size: .74rem; font-weight: 600; }
+.heroPill { padding: 8px 16px 8px 18px; color: #7a828d; }
+.heroPill img { width: auto; height: 20px; }
 .heroPill i { color: var(--blue); font-style: normal; transition: transform 180ms ease; }
 .heroPill:hover { border-color: #c9d6ee; box-shadow: 0 8px 22px rgb(11 18 51 / 10%); }
 .heroPill:hover i { transform: translateX(3px); }
@@ -229,7 +230,7 @@
 
 .trusted {
   width: min(970px, 100%);
-  margin: 56px auto 34px;
+  margin: 56px auto 48px;
   text-align: center;
   animation: hero-copy-in 720ms 240ms cubic-bezier(.22, 1, .36, 1) both;
 }
@@ -254,9 +255,8 @@
 
 .logoItem img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(1) brightness(.18); }
 .logoFlat img { filter: grayscale(1) contrast(1.25); }
-/* "As seen in", under the logos (app/press-strip.tsx). */
-/* Set apart from the client logos above by a short hairline and more space, so the two rows don't read as one list. */
-.pressStrip { width: min(1000px, calc(100% - 48px)); margin: 18px auto 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 34px; padding-top: 26px; border-top: 1px solid #e4e7eb; }
+/* "As seen in" (app/press-strip.tsx). */
+.pressStrip { width: min(1000px, 100%); margin: 0 auto 56px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 34px; }
 .pressStrip > a { color: #8a919c; font-size: .82rem; font-weight: 550; letter-spacing: .01em; text-decoration: none; }
 .pressStrip ul { display: contents; }
 .pressStrip li { list-style: none; }
@@ -265,9 +265,9 @@
 .pressStrip a:hover { color: var(--ink); }
 .pressStrip li a:hover img { opacity: 1; }
 .pressStrip li[data-featured] img { height: 24px; filter: none; opacity: 1; }
-.pressStrip li[data-tall] a { height: 32px; }
+.proofRow .pressStrip li[data-tall] a { height: 32px; }
 .pressStrip li[data-tall] img { height: 32px; }
-@media (max-width: 760px) { .pressStrip { width: calc(100% - 32px); margin-top: 8px; padding-top: 24px; gap: 10px 24px; } .pressStrip > a { flex-basis: 100%; text-align: center; } .pressStrip li a { font-size: 1rem; } .pressStrip li img { height: 17px; } .pressStrip li[data-featured] img { height: 21px; } .pressStrip li[data-tall] a, .pressStrip li[data-tall] img { height: 28px; } }
+@media (max-width: 760px) { .pressStrip { gap: 10px 24px; } .pressStrip > a { flex-basis: 100%; text-align: center; } .pressStrip li a { font-size: 1rem; } .pressStrip li img { height: 17px; } .pressStrip li[data-featured] img { height: 21px; } .pressStrip li[data-tall] a, .pressStrip li[data-tall] img { height: 28px; } }
 .logoItem .logoOrr { transform: scale(1.5) translateY(-24%); }
 .logoItem .logoCookStark { transform: translateY(-10%); }
 
@@ -384,7 +384,7 @@
 .askAiLabel { margin: 0; color: #7a828d; font-size: 1rem; font-weight: 480; }
 .askAiButtons { margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; }
 .askAiButtons a { min-height: 44px; padding: 0 18px 0 14px; display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: .95rem; font-weight: 540; text-decoration: none; transition: border-color 200ms ease, color 200ms ease, transform 180ms ease; }
-.askAiButtons a span { color: var(--blue); font-size: .85em; }
+.askAiArrow { color: var(--blue); font-size: .85em; }
 .askAiButtons a svg { flex: none; color: var(--ink); }
 .askAiButtons a:hover { border-color: var(--blue); color: var(--blue-deep); transform: translateY(-2px); }
 .sectionHeading { max-width: 850px; margin: 0 auto 80px; text-align: center; }
@@ -595,4 +595,29 @@
   .logoTrack { animation: none; width: 100%; }
   .logoTrack .logoRow { width: 100%; flex-wrap: wrap; justify-content: center; padding-right: 0; gap: 24px; }
   .logoTrack .logoRow[aria-hidden="true"] { display: none; }
+}
+
+/* Press coverage (left, the focus) and a compact "Ask AI about endo" (right) on one row above the testimonials,
+   split by a hairline. In this row the AI buttons are icon-only circles (each link keeps its aria-label and a title). */
+.proofRow { max-width: 1200px; margin: 0 auto 72px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.proofRow > * { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.proofRow .pressStrip { width: auto; padding-right: 40px; }
+.proofRow .askAi { max-width: none; padding-left: 40px; border-left: 1px solid var(--line); }
+.proofRow .pressStrip > a, .proofRow .askAiLabel { color: #7a828d; font-size: .9rem; font-weight: 480; }
+.proofRow .pressStrip > a { flex-basis: auto; }
+.proofRow .pressStrip ul { align-self: stretch; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 36px; margin: 0; padding: 0; min-height: 44px; }
+.proofRow .pressStrip li img { height: 23px; }
+.proofRow .pressStrip li[data-featured] img { height: 30px; }
+.proofRow .pressStrip li[data-tall] a, .proofRow .pressStrip li[data-tall] img { height: 38px; }
+.proofRow .askAiButtons { flex-wrap: nowrap; gap: 8px; }
+.proofRow .askAiButtons a { width: 40px; min-height: 40px; padding: 0; justify-content: center; }
+.proofRow .askAiName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.proofRow .askAiArrow { display: none; }
+@media (max-width: 760px) {
+  .proofRow { margin-bottom: 56px; grid-template-columns: 1fr; gap: 36px; }
+  .proofRow .pressStrip { padding-right: 0; }
+  .proofRow .askAi { padding-left: 0; border-left: 0; }
+  .proofRow .pressStrip li img { height: 19px; }
+  .proofRow .pressStrip li[data-featured] img { height: 25px; }
+  .proofRow .pressStrip li[data-tall] a, .proofRow .pressStrip li[data-tall] img { height: 32px; }
 }

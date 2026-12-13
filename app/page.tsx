@@ -16,11 +16,15 @@ import { DemoButton, SiteFooter, SiteHeader } from "./site-chrome";
 import { JsonLd, SOFTWARE } from "./structured-data";
 import { TestimonialGrid } from "./testimonial-grid";
 import { Wordmark } from "./wordmark";
+import { PRESS } from "@/lib/press";
 import { PressStrip } from "./press-strip";
 import { TrustedBy } from "./trusted-by";
 
 
 // Told in the order a deal happens (endodeals has its own section above, app/endodeals-intro.tsx). `cta` drops the mid-story demo card in after that step.
+// The hero pill links to the Sports Business Journal piece on endo.
+const SBJ = PRESS.find((item) => item.outlet === "Sports Business Journal");
+
 const FEATURES = [
   { id: "pipeline", eyebrow: "CRM and pipeline", title: "Turn every conversation into momentum.", body: "Every brand conversation, lead and follow-up for every athlete, tracked from the first email to the signed deal." },
   { id: "contracts", eyebrow: "Contract management", title: "Every agreement, term, and renewal in one place.", body: "Terms, deliverables, payment schedules and renewal dates live with the deal, not in someone's inbox.", cta: true },
@@ -130,10 +134,10 @@ function AskAi() {
       <ul className={styles.askAiButtons}>
         {ASK_AI.map((ai) => (
           <li key={ai.name}>
-            <a href={ai.href(q)} target="_blank" rel="noopener" aria-label={`Ask ${ai.name} about endo (opens in a new tab)`}>
+            <a href={ai.href(q)} target="_blank" rel="noopener" aria-label={`Ask ${ai.name} about endo (opens in a new tab)`} title={`Ask ${ai.name}`}>
               <AiIcon name={ai.name} />
-              {ai.name}
-              <span aria-hidden="true">↗</span>
+              <span className={styles.askAiName}>{ai.name}</span>
+              <span className={styles.askAiArrow} aria-hidden="true">↗</span>
             </a>
           </li>
         ))}
@@ -152,11 +156,13 @@ export default function Home() {
       <main id="top">
         <section className={styles.hero} aria-labelledby="hero-heading">
           <div className={styles.heroCopy}>
-            <Link className={styles.heroPill} href="/endo-deals">
-              <b>new</b>
-              <span><Wordmark text="endodeals: know what any deal is worth" /></span>
-              <i aria-hidden="true">→</i>
-            </Link>
+            {SBJ && (
+              <a className={styles.heroPill} href={SBJ.href} target="_blank" rel="noreferrer" aria-label={`As seen in Sports Business Journal: ${SBJ.title} (opens in a new tab)`}>
+                <span>as seen in</span>
+                {SBJ.logo && <Image src={SBJ.logo.src} alt="" width={SBJ.logo.width} height={SBJ.logo.height} sizes="60px" priority />}
+                <i aria-hidden="true">→</i>
+              </a>
+            )}
             <h1 id="hero-heading">
               The software behind <span>modern sports agencies</span>
             </h1>
@@ -166,7 +172,6 @@ export default function Home() {
             <DemoButton className={styles.heroButton} />
           </div>
           <TrustedBy />
-          <PressStrip />
         </section>
 
         <HeroWalkthrough label="A walkthrough of endo: one deal from a news story about a client to a paid commission" />
@@ -212,7 +217,11 @@ export default function Home() {
         </section>
 
         <section id="testimonials" className={styles.testimonials} aria-labelledby="testimonials-heading">
-          <AskAi />
+          {/* Press coverage and "Ask AI" side by side: the outside proof above the customer quotes. */}
+          <div className={styles.proofRow}>
+            <PressStrip />
+            <AskAi />
+          </div>
           <TestimonialGrid
             heading={
               <h2 id="testimonials-heading" className={`${styles.testimonialsHeading} ${styles.scrollReveal}`} data-scroll-reveal>
