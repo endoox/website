@@ -421,19 +421,42 @@
 .pricing a { color: var(--blue); font-weight: 560; text-decoration: none; white-space: nowrap; }
 .pricing a:hover { color: var(--blue-deep); }
 
-.testimonials { overflow: hidden; background: #fff; }
-.testimonialViewport { width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; touch-action: pan-y; cursor: grab; background: #fff; mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
-.testimonialViewport[data-dragging="true"] { cursor: grabbing; user-select: none; }
-.testimonialViewport:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-/* A blur on the carousel would re-filter the moving track every frame, so its reveal skips it and drops the layer hints once shown. */
-.testimonialViewport.scrollReveal { filter: none; }
-:global(html[data-motion-ready]) .testimonialViewport.scrollReveal:not([data-visible="true"]) { filter: none; }
-:global(html[data-motion-ready]) .testimonialViewport.scrollReveal[data-visible="true"] { transform: none; will-change: auto; }
-.testimonialTrack { width: max-content; display: flex; background: #fff; will-change: transform; }
-.testimonialGroup { display: flex; flex: 0 0 auto; gap: 18px; padding-right: 18px; }
-.testimonialCard { width: clamp(330px, 34vw, 470px); padding: 34px; display: flex; flex: 0 0 auto; flex-direction: column; border: 1px solid var(--line); border-radius: 26px; background: #fff; }
-.testimonialPerson { min-height: 58px; display: flex; align-items: center; gap: 13px; }.testimonialPerson img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; filter: grayscale(1); }.testimonialPerson > div { display: flex; flex-direction: column; }.testimonialPerson strong { font-size: .95rem; }.testimonialPerson span { max-width: 260px; color: #8a929d; font-size: .75rem; line-height: 1.35; }
-.testimonialCard blockquote { margin: 28px 0 0; font-size: clamp(1.35rem, 2vw, 1.8rem); font-weight: 450; letter-spacing: -.035em; line-height: 1.25; }
+/* "Don't take our word for it": a static grid of quote cards, each linking to its customer story. */
+.testimonials { background: #fafbfc; }
+.testimonialsTop { margin-bottom: 56px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.testimonialsHeading { max-width: 620px; margin: 0; color: var(--ink); font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.18; }
+.testimonialsHeading span { display: block; color: #8a919c; }
+.testimonialGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 10px; }
+.testimonialGrid > * { margin-bottom: 10px; }
+/* Each card spans three rows of the grid (quote, link, person) so links and names line up across a row. */
+.testimonialCard { min-width: 0; grid-row: span 3; padding: 28px 24px 26px; display: grid; grid-template-rows: subgrid; gap: 0; border-radius: 8px; background: #f3f4f7; }
+.testimonialCard blockquote { margin: 0; color: var(--ink); font-size: .88rem; line-height: 1.6; }
+/* Two wide cards across the top, four narrower ones below. */
+.testimonialFeatured { grid-column: span 2; padding: 32px 30px 30px; }
+.testimonialFeatured blockquote { font-size: 1rem; }
+.testimonialLink { margin: 36px 0 30px; display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; color: var(--blue); font-size: .9rem; font-weight: 520; text-decoration: none; }
+.testimonialLink:hover { color: var(--blue-deep); }
+.testimonialLink span { transition: transform 160ms ease; }
+.testimonialLink:hover span { transform: translateX(3px); }
+.testimonialPerson { display: flex; align-items: flex-start; gap: 14px; }
+.testimonialPhoto { width: 42px; height: 42px; flex: none; border-radius: 50%; object-fit: cover; filter: grayscale(1); }
+.testimonialPerson > div { display: flex; flex-direction: column; gap: 2px; }
+.testimonialPerson strong { color: var(--ink); font-size: .9rem; font-weight: 560; }
+.testimonialPerson > div > span { color: #6f7783; font-size: .8rem; line-height: 1.4; }
+@media (max-width: 1000px) { .testimonialGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .testimonialFeatured { grid-column: span 1; } }
+.testimonialNext { display: none; }
+/* Phones: one card at a time with the next one peeking in, swiped sideways or stepped with the button. */
+@media (max-width: 640px) {
+  .testimonialsTop { margin-bottom: 32px; }
+  .testimonialNext { width: 44px; height: 44px; flex: none; margin-top: 4px; padding: 0; display: grid; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; place-items: center; }
+  .testimonialNext:active { background: #f1f4f7; }
+  .testimonialNext svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .testimonialGrid { margin: 0 -16px; padding: 0 16px; display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding: 0 16px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .testimonialGrid::-webkit-scrollbar { display: none; }
+  .testimonialGrid > * { margin-bottom: 0; }
+  .testimonialCard { width: 86%; flex: none; display: flex; flex-direction: column; scroll-snap-align: start; }
+  .testimonialCard blockquote { flex: 1; }
+}
 
 .footer { --endodeals-accent: var(--sky); position: relative; z-index: 1; margin: 0 4px 4px; padding: 0 max(40px, calc((100vw - 1200px) / 2)) 28px; overflow: hidden; border-radius: 32px; background: var(--blue-deep); color: #fff; }
 .footer::before { position: absolute; top: -260px; left: 50%; width: min(1100px, 120%); height: 560px; background: radial-gradient(closest-side, rgb(75 124 209 / 55%), transparent); content: ""; pointer-events: none; transform: translateX(-50%); }
@@ -497,7 +520,6 @@
   .featureStory[id="deliverables"] .featureVideo { translate: 3.65% 0; }
   .testimonials { padding: 90px 16px; }.sectionHeading { margin-bottom: 54px; }.askAi { margin-bottom: 72px; padding: 0 16px; }
   .impact { margin: 0 3px; padding: 90px 20px; border-radius: 24px; }.heroStats { margin: 56px 0 48px; grid-template-columns: 1fr; }.heroStat, .heroStat + .heroStat { padding: 26px 0; border-left: 0; }.heroStat + .heroStat { border-top: 1px solid rgb(255 255 255 / 14%); }.heroStat dd { font-size: clamp(4rem, 20vw, 5.5rem); }
-  .testimonials { padding-right: 0; padding-left: 0; }.testimonials .sectionHeading { padding: 0 20px; }.testimonialCard { width: 320px; padding: 27px; }.testimonialViewport { mask-image: none; }
   .footer { margin: 0 3px 3px; padding: 0 22px 24px; border-radius: 26px; }.footerCta { padding: 80px 0 72px; }.footerCta h2 { font-size: clamp(2.6rem, 11vw, 3.6rem); }.footerMain { margin-top: 52px; }.footerMain { flex-direction: column; gap: 44px; }.footerLinks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }.footerBottom { margin-top: 44px; flex-direction: column; align-items: flex-start; gap: 14px; }
 }
 
