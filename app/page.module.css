@@ -180,7 +180,7 @@
 .hero {
   position: relative;
   min-height: 0;
-  padding: clamp(70px, 9vw, 122px) 24px 0;
+  padding: clamp(56px, 7vw, 92px) 24px 0;
   overflow: hidden;
   background: #fff;
 }
@@ -194,14 +194,28 @@
 .hero h1 {
   max-width: 1000px;
   margin: 0 auto;
-  font-size: clamp(3.5rem, 5.6vw, 5.6rem);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 0.99;
+  font-size: clamp(3.3rem, 5.2vw, 5.2rem);
+  /* Heavier and darker than the body ink so it holds its own against the white-on-black headlines below.
+     A touch smaller and less tightly tracked than before, so the heavier letters don't crowd each other. */
+  color: #111318;
+  font-weight: 600;
+  letter-spacing: -0.038em;
+  line-height: 1.02;
   text-wrap: balance;
   animation: hero-copy-in 720ms 80ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
+/* Hero: a pill pointing at endodeals, the headline with its second half in endo blue, and a demo button,
+   so the top of the page has colour and somewhere to click before the logos. */
+.heroPill { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; padding: 6px 14px 6px 6px; border: 1px solid #e3e7ee; border-radius: 99px; background: #fff; color: var(--ink); font-size: .9rem; font-weight: 500; text-decoration: none; box-shadow: 0 6px 18px rgb(11 18 51 / 6%); animation: hero-copy-in 720ms cubic-bezier(.22, 1, .36, 1) both; transition: border-color 180ms ease, box-shadow 180ms ease; }
+.heroPill b { padding: 3px 9px; border-radius: 99px; background: var(--blue); color: #fff; font-size: .74rem; font-weight: 600; }
+.heroPill i { color: var(--blue); font-style: normal; transition: transform 180ms ease; }
+.heroPill:hover { border-color: #c9d6ee; box-shadow: 0 8px 22px rgb(11 18 51 / 10%); }
+.heroPill:hover i { transform: translateX(3px); }
+.hero h1 span { color: var(--blue); }
+.heroPill span { white-space: nowrap; }
+@media (max-width: 760px) { .heroPill { gap: 8px; margin-bottom: 22px; font-size: .8rem; } }
+.heroButton { margin-top: 34px; animation: hero-copy-in 720ms 200ms cubic-bezier(.22, 1, .36, 1) both; }
 .heroSubhead {
   max-width: 650px;
   margin: 28px auto 0;
@@ -215,7 +229,7 @@
 
 .trusted {
   width: min(970px, 100%);
-  margin: 54px auto 48px;
+  margin: 56px auto 34px;
   text-align: center;
   animation: hero-copy-in 720ms 240ms cubic-bezier(.22, 1, .36, 1) both;
 }
@@ -230,8 +244,9 @@
 }
 
 .logoItem {
-  width: var(--logo-w);
-  height: var(--logo-h);
+  /* A little under the boxes in trusted-by.tsx so the row supports the headline instead of competing with it. */
+  width: calc(var(--logo-w) * .8);
+  height: calc(var(--logo-h) * .8);
   display: grid;
   flex: 0 0 auto;
   place-items: center;
@@ -239,6 +254,20 @@
 
 .logoItem img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(1) brightness(.18); }
 .logoFlat img { filter: grayscale(1) contrast(1.25); }
+/* "As seen in", under the logos (app/press-strip.tsx). */
+/* Set apart from the client logos above by a short hairline and more space, so the two rows don't read as one list. */
+.pressStrip { width: min(1000px, calc(100% - 48px)); margin: 18px auto 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 34px; padding-top: 26px; border-top: 1px solid #e4e7eb; }
+.pressStrip > a { color: #8a919c; font-size: .82rem; font-weight: 550; letter-spacing: .01em; text-decoration: none; }
+.pressStrip ul { display: contents; }
+.pressStrip li { list-style: none; }
+.pressStrip li a { display: flex; align-items: center; height: 30px; color: #9aa1ab; font-size: 1.15rem; font-weight: 600; letter-spacing: -.03em; text-decoration: none; transition: color 180ms ease, opacity 180ms ease; }
+.pressStrip li img { width: auto; height: 19px; filter: grayscale(1); opacity: .45; mix-blend-mode: multiply; }
+.pressStrip a:hover { color: var(--ink); }
+.pressStrip li a:hover img { opacity: 1; }
+.pressStrip li[data-featured] img { height: 24px; filter: none; opacity: 1; }
+.pressStrip li[data-tall] a { height: 32px; }
+.pressStrip li[data-tall] img { height: 32px; }
+@media (max-width: 760px) { .pressStrip { width: calc(100% - 32px); margin-top: 8px; padding-top: 24px; gap: 10px 24px; } .pressStrip > a { flex-basis: 100%; text-align: center; } .pressStrip li a { font-size: 1rem; } .pressStrip li img { height: 17px; } .pressStrip li[data-featured] img { height: 21px; } .pressStrip li[data-tall] a, .pressStrip li[data-tall] img { height: 28px; } }
 .logoItem .logoOrr { transform: scale(1.5) translateY(-24%); }
 .logoItem .logoCookStark { transform: translateY(-10%); }
 
@@ -349,9 +378,9 @@
   filter: blur(0);
 }
 
-.testimonials { padding: 104px max(30px, calc((100vw - 1200px) / 2)); }
+.testimonials { padding: 64px max(30px, calc((100vw - 1200px) / 2)) 104px; }
 /* "Ask AI about endo", just above the testimonials. */
-.askAi { max-width: 760px; margin: 0 auto 96px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.askAi { max-width: 760px; margin: 0 auto 72px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 .askAiLabel { margin: 0; color: #7a828d; font-size: 1rem; font-weight: 480; }
 .askAiButtons { margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; }
 .askAiButtons a { min-height: 44px; padding: 0 18px 0 14px; display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: .95rem; font-weight: 540; text-decoration: none; transition: border-color 200ms ease, color 200ms ease, transform 180ms ease; }
@@ -515,13 +544,13 @@
   .pricing h2 { font-size: clamp(2.65rem, 12vw, 3.75rem); }
   .header { height: 68px; padding: 0 16px 0 19px; grid-template-columns: 1fr auto; }.brandLink { width: 112px; height: 44px; }.headerNav, .headerButton { display: none; }.mobileMenuSlot { display: block; }
   .header[data-floating="true"] { top: 9px; width: calc(100% - 18px); height: 60px; padding: 0 8px; }
-  .hero { min-height: 0; padding: 58px 12px 0; }.hero h1 { font-size: clamp(2.6rem, 12vw, 4rem); letter-spacing: -.052em; line-height: 1.01; }.heroSubhead { max-width: 350px; margin-top: 22px; font-size: .96rem; line-height: 1.48; }
-  .trusted { margin: 44px auto 34px; overflow: hidden; }.logoItem { width: calc(var(--logo-w) * .76); height: calc(var(--logo-h) * .76); }
+  .hero { min-height: 0; padding: 58px 12px 0; }.hero h1 { font-size: clamp(2.5rem, 11.2vw, 3.8rem); letter-spacing: -.04em; line-height: 1.04; }.heroSubhead { max-width: 350px; margin-top: 22px; font-size: .96rem; line-height: 1.48; }
+  .trusted { margin: 44px auto 34px; overflow: hidden; }.logoItem { width: calc(var(--logo-w) * .66); height: calc(var(--logo-h) * .66); }
   .featuresSection { margin: 0 3px; padding: 62px 16px 100px; border-radius: 24px; }.featuresHeading { padding: 56px 0 72px; }.featuresHeading h2.featuresTitle { font-size: clamp(3.2rem, 14vw, 4.6rem); }.featuresHeading h2, .sectionHeading h2, .impactHeading h2 { font-size: clamp(2.65rem, 12vw, 3.75rem); }
   .featureCopy h3 { font-size: clamp(2.1rem, 9vw, 2.8rem); }
   /* The artwork sits 70px left of center in the 1920px-wide deliverables clip. */
   .featureStory[id="deliverables"] .featureVideo { translate: 3.65% 0; }
-  .testimonials { padding: 90px 16px; }.sectionHeading { margin-bottom: 54px; }.askAi { margin-bottom: 72px; padding: 0 16px; }
+  .testimonials { padding: 60px 16px 90px; }.sectionHeading { margin-bottom: 54px; }.askAi { margin-bottom: 56px; padding: 0 16px; }
   .impact { margin: 0 3px; padding: 90px 20px; border-radius: 24px; }.heroStats { margin: 56px 0 48px; grid-template-columns: 1fr; }.heroStat, .heroStat + .heroStat { padding: 26px 0; border-left: 0; }.heroStat + .heroStat { border-top: 1px solid rgb(255 255 255 / 14%); }.heroStat dd { font-size: clamp(4rem, 20vw, 5.5rem); }
   .footer { margin: 0 3px 3px; padding: 0 22px 24px; border-radius: 26px; }.footerCta { padding: 80px 0 72px; }.footerCta h2 { font-size: clamp(2.6rem, 11vw, 3.6rem); }.footerMain { margin-top: 52px; }.footerMain { flex-direction: column; gap: 44px; }.footerLinks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }.footerBottom { margin-top: 44px; flex-direction: column; align-items: flex-start; gap: 14px; }
 }

@@ -1,26 +1,19 @@
-.coverage { max-width: 1200px; margin: 0 auto; padding: 96px 0 84px; text-align: center; }
+.coverage { max-width: 1200px; margin: 0 auto; padding: 24px 0 84px; text-align: center; }
+.coverage > :first-child { margin-bottom: 56px; }
 .leagueRow { --cols: 6; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 36px 28px; padding: 46px 24px; margin: 0; border-block: 1px solid var(--line); list-style: none; }
 .leagueRow li { display: grid; flex: 0 0 calc((100% - (var(--cols) - 1) * 28px) / var(--cols)); place-items: center; }
 .leagueRow img { display: block; width: 100%; max-width: 100px; height: 72px; object-fit: contain; filter: grayscale(1); opacity: .66; transition: filter 180ms ease, opacity 180ms ease; }
 .leagueRow li:hover img { filter: grayscale(0); opacity: 1; }
-.press { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 14px 36px; padding: 34px 24px 0; }
-.press > a { color: var(--muted); font-size: .78rem; font-weight: 550; letter-spacing: .01em; text-decoration: none; text-transform: lowercase; }
-.press ul { display: contents; }
-.press li { list-style: none; }
-.press li a { color: #9aa1ab; font-size: 1.3rem; font-weight: 600; letter-spacing: -.03em; text-decoration: none; transition: color 180ms ease; }
-.press a:hover, .press li a:hover { color: var(--ink); }
 
 @media (max-width: 1300px) {
   .coverage { margin-inline: 30px; }
 }
 @media (max-width: 760px) {
-  .coverage { margin-inline: 22px; padding-block: 76px; }
+  .coverage { margin-inline: 22px; padding-block: 16px 76px; }
   .leagueRow { --cols: 3; gap: 26px 28px; padding: 32px 0; }
   .leagueRow img { height: 54px; }
-  .press { gap: 10px 24px; padding-inline: 0; }
-  .press > a { flex-basis: 100%; }
-  .press li a { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .leagueRow img, .press li a { transition: none; }
+  .leagueRow img { transition: none; }
 }
+

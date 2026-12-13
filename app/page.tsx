@@ -16,6 +16,7 @@ import { DemoButton, SiteFooter, SiteHeader } from "./site-chrome";
 import { JsonLd, SOFTWARE } from "./structured-data";
 import { TestimonialGrid } from "./testimonial-grid";
 import { Wordmark } from "./wordmark";
+import { PressStrip } from "./press-strip";
 import { TrustedBy } from "./trusted-by";
 
 
@@ -125,7 +126,7 @@ function AskAi() {
   const q = encodeURIComponent(ASK_AI_PROMPT);
   return (
     <div className={`${styles.askAi} ${styles.scrollReveal}`} data-scroll-reveal>
-      <p className={styles.askAiLabel}>Don’t take our word for it. Ask AI about endo.</p>
+      <p className={styles.askAiLabel}>Ask AI about endo.</p>
       <ul className={styles.askAiButtons}>
         {ASK_AI.map((ai) => (
           <li key={ai.name}>
@@ -151,14 +152,21 @@ export default function Home() {
       <main id="top">
         <section className={styles.hero} aria-labelledby="hero-heading">
           <div className={styles.heroCopy}>
+            <Link className={styles.heroPill} href="/endo-deals">
+              <b>new</b>
+              <span><Wordmark text="endodeals: know what any deal is worth" /></span>
+              <i aria-hidden="true">→</i>
+            </Link>
             <h1 id="hero-heading">
-              The software behind modern sports agencies
+              The software behind <span>modern sports agencies</span>
             </h1>
             <p className={styles.heroSubhead}>
               Never miss a payment or deliverable, price every deal right, and get more time to do what you do best.
             </p>
+            <DemoButton className={styles.heroButton} />
           </div>
           <TrustedBy />
+          <PressStrip />
         </section>
 
         <HeroWalkthrough label="A walkthrough of endo: one deal from a news story about a client to a paid commission" />
