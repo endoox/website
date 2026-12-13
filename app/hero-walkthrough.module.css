@@ -12,6 +12,9 @@
   margin-top: calc(56px - (100vh - var(--card-h)) / 2);
   /* The next panel (z-index 2) rides up over the stage once the window is fully open. */
   margin-bottom: -55vh;
+  /* That pulled-up top overlaps the hero (logos and press links); let clicks through to them.
+     The window itself turns pointer events back on (.frame). */
+  pointer-events: none;
 }
 
 .stage {
