@@ -5,6 +5,7 @@ import { DEMO_URL } from "@/lib/contact";
 import { LeagueCoverage } from "./league-coverage";
 import styles from "./page.module.css";
 import { AiIcon } from "./ai-icons";
+import { ExpandableQuote } from "./expandable-quote";
 import { EndodealsIntro } from "./endodeals-intro";
 import { FeatureTimeline } from "./feature-timeline";
 import { WordReveal } from "./word-reveal";
@@ -28,7 +29,7 @@ const FEATURES = [
 ] as const;
 
 const TESTIMONIALS = [
-  // The two longest quotes run wide across the top row on desktop.
+  // Shelbi runs wide on the top row and Lander wide on the second (clipped, with "Read more").
   {
     featured: true,
     name: "Shelbi Kilcollins",
@@ -39,29 +40,12 @@ const TESTIMONIALS = [
       "endo has anchored Quartexx's marketing efforts and has been key to our team's strategic growth. It's helped us streamline the high volume of administrative work that comes with endorsement deals, made our sales outreach more efficient and left us better prepared for negotiations. When we look back on our marketing wins in a few years, endo will be a big part of the 'why.'",
   },
   {
-    featured: true,
-    name: "Lander Cook",
-    role: "Co-Founder & CEO, Cook Stark Management",
-    image: "/testimonials/lander-cook.png",
-    story: "/customer-stories/cook-stark-management",
-    quote:
-      "endo has significantly streamlined our fast-growing business and made it easier to see the full picture without having to check multiple different places to reconcile schedules, values, or other information. The user interface is accessible and simple and it provides us with ways to track timelines and deliverables across our team of agents.",
-  },
-  {
     name: "Tyler Wagner",
     role: "Director of Marketing, Roy Sports Group",
     image: "/testimonials/tyler-wagner.png",
     story: "/customer-stories/rsg-hockey",
     quote:
       "Instead of going into brand conversations with assumptions, we now have credible data to support our pricing. It gives us real leverage.",
-  },
-  {
-    name: "Patrik Darabont",
-    role: "Founder & Principal, Tonbara Sports & Entertainment",
-    image: "/testimonials/patrik-darabont.png",
-    story: "/customer-stories/tonbara",
-    quote:
-      "Representing athletes across a dozen sports means no two deals look alike. endo gives us one consistent, data-backed read on value across all of them.",
   },
   {
     name: "Drew Hardee",
@@ -72,6 +56,14 @@ const TESTIMONIALS = [
       "endo and the team there, have helped create a hub for our agency enhancing our processes to provide the highest level of service to our clients.",
   },
   {
+    name: "Patrik Darabont",
+    role: "Founder & Principal, Tonbara Sports & Entertainment",
+    image: "/testimonials/patrik-darabont.png",
+    story: "/customer-stories/tonbara",
+    quote:
+      "Representing athletes across a dozen sports means no two deals look alike. endo gives us one consistent, data-backed read on value across all of them.",
+  },
+  {
     name: "Nic Métayer",
     role: "Founder, Peak Athletes",
     image: "/testimonials/nic-metayer.png",
@@ -79,13 +71,23 @@ const TESTIMONIALS = [
     quote:
       "This wasn't off-the-shelf. It was built with us, around the way a modern sports agency actually works.",
   },
+  {
+    featured: true,
+    clamp: true,
+    name: "Lander Cook",
+    role: "Co-Founder & CEO, Cook Stark Management",
+    image: "/testimonials/lander-cook.png",
+    story: "/customer-stories/cook-stark-management",
+    quote:
+      "endo has significantly streamlined our fast-growing business and made it easier to see the full picture without having to check multiple different places to reconcile schedules, values, or other information. The user interface is accessible and simple and it provides us with ways to track timelines and deliverables across our team of agents.",
+  },
 ] as const;
 
 
 function TestimonialCard({ testimonial }: { testimonial: (typeof TESTIMONIALS)[number] }) {
   return (
     <article className={`${styles.testimonialCard} ${"featured" in testimonial ? styles.testimonialFeatured : ""}`}>
-      <blockquote>{testimonial.quote}</blockquote>
+      {"clamp" in testimonial ? <ExpandableQuote quote={testimonial.quote} /> : <blockquote>{testimonial.quote}</blockquote>}
       <Link className={styles.testimonialLink} href={testimonial.story}>
         Read customer story<span aria-hidden="true">→</span>
       </Link>
