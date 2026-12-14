@@ -110,7 +110,8 @@ export const FAQ = [
   },
   {
     question: "Is agency data secure?",
-    answer: "Agency data is stored on secure cloud infrastructure, protected by administrative, physical and technical safeguards and industry-standard secure development practices. An agency's deals stay theirs: nothing they enter is shown to anyone else.",
+    // Matches sections 4.3, 5.2, 5.3 and 12 of the terms (app/terms/page.tsx); keep the two in step.
+    answer: "Yes. An agency's deals are confidential: endo uses them only to run the service, and no one else will ever see them. The only data endo uses beyond that is aggregated and anonymized, so it can never identify an agency, an athlete or a brand. Everything is stored on secure cloud infrastructure.",
   },
   {
     question: "What does endo cost?",
