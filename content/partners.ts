@@ -31,7 +31,7 @@ export const ENTRY = {
   title: "Welcome to endo partners",
   line: "We've been lucky: so many of you have been helping us grow without being paid for it. We think that should change.",
   // Called out on its own under the line.
-  offer: "Earn 25% of the first year's revenue from every agency you bring to endo, and they get their first month free.",
+  offer: "Earn up to 25% of the first year's revenue from every agency you bring to endo, and they get their first month free.",
 };
 
 // ---------- Hub ----------
@@ -123,7 +123,7 @@ export const FAQ = [
   },
   {
     question: "How and when do partners get paid?",
-    answer: "Partners earn 25% of the revenue endo collects from each agency they introduce during that agency's first year, paid quarterly. Payout dates are March 31, June 30, September 30 and December 31.",
+    answer: "Partners earn up to 25% of the revenue endo collects from each agency they introduce during that agency's first year, paid quarterly. Payout dates are March 31, June 30, September 30 and December 31.",
   },
 ] as const;
 
