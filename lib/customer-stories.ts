@@ -1,5 +1,6 @@
 // Newest first; the first story is the featured one at the top of /customer-stories.
-// Drop the cover (1200×675) in public/customer-stories/ and add an entry. The page lives at
+// Add an entry, put the agency's logo in public/customer-stories/logos/<slug>.png, then run
+// `npm run stories:covers` to build its cover (1200×675). The page lives at
 // /customer-stories/<slug>, and /customer-stories and its footer link only appear once this has entries.
 // Headshots (200×200) go in public/customer-stories/people/; people without one show just their name. Paragraphs can link with [label](https://…).
 
@@ -31,7 +32,7 @@ export const CUSTOMER_STORIES: CustomerStory[] = [
     summary: "One of hockey's five largest agencies runs its talent marketing business on endo, from the first brand conversation to the final payment.",
     date: "2026-10-26",
     readMinutes: 4,
-    cover: "/customer-stories/quartexx-hockey.png",
+    cover: "/customer-stories/quartexx-hockey-card.png",
     website: "https://www.quartexxmanagement.com",
     people: [
       { name: "Shelbi Kilcollins", title: "Director of Marketing", org: "Quartexx Hockey", image: "/testimonials/shelbi-kilcollins.png" },
@@ -65,7 +66,7 @@ export const CUSTOMER_STORIES: CustomerStory[] = [
     summary: "RSG Hockey backs every endorsement ask with fair market value data from endodeals, and keeps its books current in seconds.",
     date: "2026-10-26",
     readMinutes: 4,
-    cover: "/customer-stories/rsg-hockey.png",
+    cover: "/customer-stories/rsg-hockey-card.png",
     website: "https://rsghockey.com",
     people: [
       { name: "Tyler Wagner", title: "Director of Marketing", org: "RSG Hockey", image: "/testimonials/tyler-wagner.png" },
@@ -91,7 +92,7 @@ export const CUSTOMER_STORIES: CustomerStory[] = [
     summary: "With agents spread across North America, ORR Hockey Group runs its roster, contracts, schedules and deals from one shared home in endo.",
     date: "2026-10-26",
     readMinutes: 4,
-    cover: "/customer-stories/orr-hockey-group.png",
+    cover: "/customer-stories/orr-hockey-group-card.png",
     website: "https://www.orr.hockey",
     people: [
       { name: "Michael Curran", org: "ORR Hockey Group" },
@@ -123,7 +124,7 @@ export const CUSTOMER_STORIES: CustomerStory[] = [
     summary: "From an Olympic legend to an F1 Academy driver, Tonbara prices every deal on one standard of value and runs its multi-sport agency from one HQ in endo.",
     date: "2026-10-26",
     readMinutes: 4,
-    cover: "/customer-stories/tonbara.png",
+    cover: "/customer-stories/tonbara-card.png",
     website: "https://www.tonbaramg.com",
     people: [
       { name: "Patrik Darabont", title: "Founder & Principal", org: "Tonbara Sports & Entertainment", image: "/testimonials/patrik-darabont.png" },
@@ -157,7 +158,7 @@ export const CUSTOMER_STORIES: CustomerStory[] = [
     summary: "Baseball agency KHG Sports Management uses endo to get every player paid on time, catch renewals early and keep a nationwide team on one page.",
     date: "2026-10-26",
     readMinutes: 5,
-    cover: "/customer-stories/khg-sports-management.png",
+    cover: "/customer-stories/khg-sports-management-card.png",
     website: "https://www.khgsports.com",
     people: [
       { name: "Drew Hardee", title: "Co-Founder & Vice President", org: "KHG Sports Management", image: "/testimonials/drew-hardee.png" },
@@ -190,7 +191,7 @@ export const CUSTOMER_STORIES: CustomerStory[] = [
     summary: "One of endo's earliest design partners, Peak Athletes uses endo to back every ask with data, protect its athletes' brands and spend less time on admin.",
     date: "2026-10-26",
     readMinutes: 4,
-    cover: "/customer-stories/peak-athletes.png",
+    cover: "/customer-stories/peak-athletes-card.png",
     website: "https://www.peakathletes.co",
     people: [
       { name: "Nic Métayer", title: "Founder", org: "Peak Athletes", image: "/testimonials/nic-metayer.png" },
@@ -219,7 +220,7 @@ export const CUSTOMER_STORIES: CustomerStory[] = [
     summary: "One of the biggest agencies in women's hockey uses endo to see its whole fast-growing business in one place and open doors with brands through media kits.",
     date: "2026-10-26",
     readMinutes: 4,
-    cover: "/customer-stories/cook-stark-management-cover.png",
+    cover: "/customer-stories/cook-stark-management-card.png",
     website: "https://www.cookstarkmgmt.com",
     people: [
       { name: "Lander Cook", title: "Co-Founder & CEO", org: "Cook Stark Management", image: "/testimonials/lander-cook.png" },

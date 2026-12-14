@@ -1,0 +1,6 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' width='200' height='200'><circle cx='100' cy='100' r='100' fill='#7A3E1D'/>
+<path d='M100 40 Q130 60 126 100 Q122 140 100 160 Q78 140 74 100 Q70 60 100 40 Z' fill='#F2B66D'/>
+<g fill='none' stroke='#7A3E1D' stroke-width='5' stroke-linecap='round'>
+<path d='M80 78 Q100 92 120 78'/><path d='M76 104 Q100 118 124 104'/><path d='M82 130 Q100 142 118 130'/>
+<path d='M100 60 V150'/></g>
+<path d='M100 40 Q106 28 118 26' stroke='#F2B66D' stroke-width='6' fill='none' stroke-linecap='round'/></svg>

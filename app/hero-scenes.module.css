@@ -154,6 +154,8 @@
 .kitPartners { display: flex; gap: 2em; }
 .kitPartners p { display: grid; justify-items: center; gap: .5em; margin: 0; color: var(--soft); font-size: .82em; }
 .kitPartners span { display: grid; place-items: center; width: 3.4em; height: 3.4em; border: 1px solid var(--line); border-radius: 50%; font-size: 1.1em; font-weight: 650; }
+.kitPartners span[data-logo] { overflow: hidden; border: 0; }
+.kitPartners span[data-logo] img { display: block; width: 100%; height: 100%; }
 .pill { padding: .25em .8em; border: 1px solid var(--line); border-radius: 99px; color: var(--soft); font-size: .8em; }
 .pill[data-active] { border-color: #27529a; background: #27529a; color: #fff; }
 .kitFollowers { margin: .7em 0 0; color: var(--soft); }
@@ -249,10 +251,14 @@
 .lead[data-dragging] { z-index: 3; box-shadow: 0 1.2em 2.4em rgb(11 18 51 / 20%); }
 .leadTop, .leadMid, .leadOwner { display: flex; align-items: center; gap: .5em; white-space: nowrap; }
 .leadTop b:last-child { margin-left: auto; }
+.brandMark[data-logo], .leadTop i[data-logo] { overflow: hidden; border-radius: 50%; background: none; }
+.brandMark[data-logo] img, .leadTop i[data-logo] img { display: block; width: 100%; height: 100%; }
 .leadTop i { display: grid; place-items: center; width: 1.4em; height: 1.4em; flex: none; border-radius: .3em; color: #fff; font-size: .8em; font-style: normal; font-weight: 700; }
 .leadMid { justify-content: space-between; color: var(--soft); font-size: .82em; }
 .leadMid span[data-hot] { color: var(--blue); font-weight: 600; }
 .leadOwner { padding-top: .4em; border-top: 1px solid #eef0f4; color: var(--soft); font-size: .8em; }
+.leadOwner i[data-photo] { overflow: hidden; }
+.leadOwner i[data-photo] img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .leadOwner i { display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: #dfe7f5; color: #27529a; font-size: .75em; font-style: normal; font-weight: 700; }
 
 /* 5. endodeals */

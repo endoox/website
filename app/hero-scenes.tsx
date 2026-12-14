@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import { VALUATION_URL } from "@/lib/contact";
-import type { OpenView } from "./hero-app-ui";
+import { brandLogo, LogoImg, type OpenView } from "./hero-app-ui";
 import { EarnedMediaPage } from "./hero-earned-media";
 import { Profile } from "./hero-profile";
 import s from "./hero-scenes.module.css";
@@ -87,7 +87,7 @@ function DealHeader({ tab }: { tab: string }) {
     <header className={s.pageHead}>
       <p className={s.crumbs}>← Contracts <span>/</span> Northstar × Tyler Reid</p>
       <div className={s.deal}>
-        <span className={s.brandMark}>N</span>
+        <span className={s.brandMark} data-logo><LogoImg src={brandLogo("Northstar") ?? ""} /></span>
         <div>
           <h3>Northstar × Tyler Reid</h3>
           <p>Brand endorsement · <b>Active</b></p>
@@ -298,7 +298,7 @@ function MediaKit({ t }: SceneProps) {
               <div className={s.kitPart}>
                 <p className={s.eyebrow}>Brand partners</p>
                 <div className={s.kitPartners}>
-                  {KIT_PARTNERS.map(([mark, name]) => <p key={name}><span>{mark}</span>{name}</p>)}
+                  {KIT_PARTNERS.map(([mark, name]) => { const logo = brandLogo(name); return <p key={name}><span data-logo={logo ? true : undefined}>{logo ? <LogoImg src={logo} /> : mark}</span>{name}</p>; })}
                 </div>
               </div>
               <div className={s.kitPart}><span className={s.chip}>Created with endo</span></div>
@@ -406,9 +406,9 @@ function LeadCard({ lead, dragging, style }: { lead: Lead; dragging?: boolean; s
       data-dragging={dragging || undefined}
       style={style}
     >
-      <p className={s.leadTop}><i style={{ background: lead.color }}>{lead.name[0]}</i><b>{lead.name}</b><b>${lead.value}K</b></p>
+      <p className={s.leadTop}>{brandLogo(lead.name) ? <i data-logo><LogoImg src={brandLogo(lead.name) ?? ""} /></i> : <i style={{ background: lead.color }}>{lead.name[0]}</i>}<b>{lead.name}</b><b>${lead.value}K</b></p>
       <p className={s.leadMid}><span>{lead.who}</span><span data-hot={lead === NORTHSTAR || undefined}>{lead.note}</span></p>
-      <p className={s.leadOwner}>{lead.owner ? <><i>{initials(lead.owner)}</i>{lead.owner}</> : "Unowned"}</p>
+      <p className={s.leadOwner}>{lead.owner ? <>{lead.owner === "Alex Rivera" ? <i data-photo><LogoImg src="/hero/demo/alex-rivera.jpg" /></i> : <i>{initials(lead.owner)}</i>}{lead.owner}</> : "Unowned"}</p>
     </div>
   );
 }

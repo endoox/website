@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Btn, Card, Icon, Info, Meter, Pager, Seg, STORY_KIT, SubTabs, Table, Tile, type OpenView } from "./hero-app-ui";
+import { Btn, brandLogo, Card, DEMO_LOGOS, Icon, Info, LogoImg, Meter, Pager, Seg, STORY_KIT, SubTabs, Table, Tile, type OpenView } from "./hero-app-ui";
 import p from "./hero-profile.module.css";
 
 // The three pages under "Talent" in the endo app's sidebar: Roster, Media Kits and Social Analytics.
@@ -12,22 +12,34 @@ const TYLER = "Tyler Reid";
 const photo = (name: string) => `/hero/demo/${name.toLowerCase().replace(" ", "-")}.jpg`;
 const Face = ({ name }: { name: string }) => <Image className={p.face} data-size="sm" src={photo(name)} alt="" width={80} height={80} />;
 const TONES = ["#1d2b55", "#2b3a1d", "#2f8f83", "#4a2fb0", "#7a3b1d"];
-const Brand = ({ name }: { name: string }) => <Tile tone={TONES[(name.charCodeAt(0) + name.length) % TONES.length]}>{name[0]}</Tile>;
+const Brand = ({ name }: { name: string }) => <Tile logo={brandLogo(name)} tone={TONES[(name.charCodeAt(0) + name.length) % TONES.length]}>{name[0]}</Tile>;
+
+// A brand's Instagram badge: its logo when the demo has one, otherwise its first letter.
+const HandleBadge = ({ handle }: { handle: string }) => {
+  const logo = brandLogo(handle);
+  return <i className={p.letter} data-logo={logo ? true : undefined}>{logo ? <LogoImg src={logo} /> : handle[1].toUpperCase()}</i>;
+};
 
 type Talent = { name: string; line: string; mark: string; deals: number; reach: string; value: string; brands: [string, string][] };
 const ROSTER: Talent[] = [
   { name: TYLER, line: "Harbor City FC", mark: "HC", deals: 3, reach: "600K", value: "$125K", brands: [["Sennet & Oak", "$55K"], ["Copperden Brewing", "$40K"]] },
   { name: "Marcus Beaumont", line: "Bay City Basketball", mark: "BC", deals: 2, reach: "198.0K", value: "$395.4K", brands: [["Tidecrest Apparel", "$95K"], ["Copperden Brewing", "$45K"]] },
-  { name: "Mateo Abernathy", line: "Creator · Football", mark: "MA", deals: 2, reach: "3.0M", value: "≈$278.8K", brands: [["Pinemark Outdoor", "$69.7K"], ["Hollisvane Foods", "$34.8K"]] },
+  { name: "Mateo Abernathy", line: "Creator · Football", mark: "", deals: 2, reach: "3.0M", value: "≈$278.8K", brands: [["Pinemark Outdoor", "$69.7K"], ["Hollisvane Foods", "$34.8K"]] },
   { name: "Lena Beaumont", line: "Golf · Pro Tour", mark: "PT", deals: 2, reach: "1.0M", value: "≈$530.2K", brands: [["Ashgrove Insurance", "$173.1K"], ["Marrowind Coffee", "$173.1K"]] },
-  { name: "Owen Beaumont", line: "Broadcaster · Baseball", mark: "OB", deals: 2, reach: "421.2K", value: "$285K", brands: [["Lumbrae Bank", "$130K"], ["Brightquay Mobile", "$15K"]] },
+  { name: "Owen Beaumont", line: "Broadcaster · Baseball", mark: "", deals: 2, reach: "421.2K", value: "$285K", brands: [["Lumbrae Bank", "$130K"], ["Brightquay Mobile", "$15K"]] },
   { name: "Darius Castellano", line: "Desert City Hockey", mark: "DC", deals: 2, reach: "486.0K", value: "$210K", brands: [["Copperden Brewing", "$70K"], ["Kelloway Sports Drink", "$20K"]] },
-  { name: "Kenji Castellano", line: "Creator · Fitness", mark: "KC", deals: 3, reach: "306.0K", value: "≈$569.2K", brands: [["Brayfield Motors", "$136.1K"], ["Oxlight Energy", "$71.3K"]] },
-  { name: "Rafael Castellano", line: "Broadcaster · Golf", mark: "RC", deals: 3, reach: "615.6K", value: "$270K", brands: [["Saltwell Snacks", "$140K"], ["Brightquay Mobile", "$90K"]] },
+  { name: "Kenji Castellano", line: "Creator · Fitness", mark: "", deals: 3, reach: "306.0K", value: "≈$569.2K", brands: [["Brayfield Motors", "$136.1K"], ["Oxlight Energy", "$71.3K"]] },
+  { name: "Rafael Castellano", line: "Broadcaster · Golf", mark: "", deals: 3, reach: "615.6K", value: "$270K", brands: [["Saltwell Snacks", "$140K"], ["Brightquay Mobile", "$90K"]] },
 ];
 
 const Band = ({ talent, children }: { talent: Talent; children?: React.ReactNode }) => (
-  <div className={p.band}><i>{talent.mark}</i>{children}<Image src={photo(talent.name)} alt="" width={160} height={160} /></div>
+  <div className={p.band}>
+    {talent.mark && (
+      <i data-logo={DEMO_LOGOS[talent.mark] ? true : undefined}>
+        {DEMO_LOGOS[talent.mark] ? <LogoImg src={DEMO_LOGOS[talent.mark]} /> : talent.mark}
+      </i>
+    )}
+    {children}<Image src={photo(talent.name)} alt="" width={160} height={160} /></div>
 );
 
 /* ---------- Roster ---------- */
@@ -55,7 +67,7 @@ export function Roster({ t, open }: { t: number; open: OpenView }) {
               onClick={() => (tyler ? open("Home") : setNudge((n) => n + 1))}
             >
               <Band talent={talent} />
-              <div className={p.cardName}>{tyler ? <button type="button">{talent.name}</button> : <b>{talent.name}</b>}<span><Tile round>{talent.mark}</Tile>{talent.line}</span></div>
+              <div className={p.cardName}>{tyler ? <button type="button">{talent.name}</button> : <b>{talent.name}</b>}<span>{talent.mark && <Tile round>{talent.mark}</Tile>}{talent.line}</span></div>
               <div className={p.cardStats}><p><span>Endorsements</span><b>{talent.deals}</b></p><p><span>Reach</span><b>{talent.reach}</b></p><p><span>Value{talent.value[0] === "≈" && <> <Info /></>}</span><b>{talent.value}</b></p></div>
               <div className={p.cardBrands}><small className={p.eyebrow}>Top brands</small>{talent.brands.map(([name, value]) => <p key={name}><Brand name={name} />{name}<span>{value}</span></p>)}</div>
               <p className={p.cardFoot}>No exclusivities</p>
@@ -97,7 +109,7 @@ export function MediaKits({ open }: { open: OpenView }) {
               return (
                 <div key={name} className={p.talentCard} data-on data-kit data-cue={tyler || undefined} data-expired={state === "Expired" || undefined} onClick={tyler ? () => open(STORY_KIT) : undefined}>
                   <Band talent={talent}><em data-state={state}>{state}<i className={p.box} />{state === "Live" && <Icon name="link" />}</em></Band>
-                  <div className={p.cardName}>{tyler ? <button type="button">{title}</button> : <b>{title}</b>}<span><Tile round>{talent.mark}</Tile>{name} · {talent.line}</span></div>
+                  <div className={p.cardName}>{tyler ? <button type="button">{title}</button> : <b>{title}</b>}<span>{talent.mark && <Tile round>{talent.mark}</Tile>}{name} · {talent.line}</span></div>
                   <div className={p.cardStats}>{([["Viewers", viewers], ["Visits", visits], ["Downloads", downloads]] as const).map(([label, value]) => <p key={label}><span>{label}</span><b>{value}</b><span>{Math.ceil(value / 4)} in 30 days</span></p>)}</div>
                   <dl className={p.kitFacts}><dt>Access</dt><dd>{access === "Password" && <Icon name="lock" />}{access}</dd><dt>Expires</dt><dd>{state === "Expired" ? "Nov 1, 2026" : "Never"}</dd><dt>Last opened</dt><dd>{opened}</dd></dl>
                 </div>
@@ -189,7 +201,7 @@ export function SocialAnalytics({ open }: { open: OpenView }) {
               <div className={p.listHead}><b>Brands <small>18</small></b><Seg options={["Instagram", "TikTok", "YouTube"]} value="Instagram" /><span className={p.barEnd}><i className={p.select} data-search><Icon name="search" />Search brands</i><Seg options={["Not in CRM 5", "In CRM 13", "All 18"]} value="Not in CRM 5" /><i className={p.select}>All Time<Icon name="down" /></i><Btn icon="filter">Filter</Btn></span></div>
               <Table cols="2fr 2.5fr .7fr .9fr 1.4fr 1.2fr .3fr" right={[2, 3, 4, 5, 6]} hide={[3, 5, 6]} head={["Brand", "Your talent who posted", "Posts ↓", "Reach", "Sponsored vs organic", "Last post", ""]}
                 rows={LEADS.map(([handle, talent, posts, reach, lift, last]) => [
-                  <span key="b" className={p.brand}><i className={p.letter}>{handle[1].toUpperCase()}</i><span><b>{handle}</b><small>Not in CRM</small></span></span>,
+                  <span key="b" className={p.brand}><HandleBadge handle={handle} /><span><b>{handle}</b><small>Not in CRM</small></span></span>,
                   <span key="t" className={p.brand}><Face name={talent} />{talent}<span className={p.link}>Pitch talent</span></span>, <b key="p">{posts}</b>, reach, `+${lift}`, last, <Icon key="d" name="dots" />,
                 ])} />
             </Card>
@@ -214,7 +226,7 @@ export function SocialAnalytics({ open }: { open: OpenView }) {
               </Card>
               <Card title="Sponsored brand partners" note="18" info flush>
                 <Table cols=".3fr 2.4fr .7fr 1.2fr 1fr" right={[2, 3, 4]} head={["", "Brand", "Posts", "Avg. engagement", "Top likes"]}
-                  rows={[["@copperdenbrewing", "14", "18.2K", "46.9K"], ["@marrowindcoffee", "11", "22.0K", "51.3K"], ["@brightquaymobile", "9", "14.1K", "24.8K"], ["@pinemarkoutdoor", "7", "31.6K", "71.4K"], ["@stridemarkrunning", "2", "9.1K", "9.8K"]].map(([name, posts, engagement, likes], i) => [i + 1, <span key="b" className={p.brand}><i className={p.letter}>{name[1].toUpperCase()}</i><b>{name}</b></span>, <b key="p">{posts}</b>, engagement, likes])} />
+                  rows={[["@copperdenbrewing", "14", "18.2K", "46.9K"], ["@marrowindcoffee", "11", "22.0K", "51.3K"], ["@brightquaymobile", "9", "14.1K", "24.8K"], ["@pinemarkoutdoor", "7", "31.6K", "71.4K"], ["@stridemarkrunning", "2", "9.1K", "9.8K"]].map(([name, posts, engagement, likes], i) => [i + 1, <span key="b" className={p.brand}><HandleBadge handle={name} /><b>{name}</b></span>, <b key="p">{posts}</b>, engagement, likes])} />
                 <Pager text="1–5 of 18" pages={["1", "2", "3"]} />
               </Card>
             </div>

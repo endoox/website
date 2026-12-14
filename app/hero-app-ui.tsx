@@ -153,10 +153,37 @@ export function Table({ cols, head, rows, add, total, right = [], boxed, hide }:
   );
 }
 
-/** Brand or team tile: initials stand in for logos. */
-export const Tile = ({ children, tone, round }: { children: ReactNode; tone?: string; round?: boolean }) => (
-  <i className={p.tile} data-round={round || undefined} style={tone ? { background: tone } : undefined}>{children}</i>
-);
+/** The demo teams' logos (public/demo-logos), by the initials the mockups use for them. */
+export const DEMO_LOGOS: Record<string, string> = {
+  HC: "/demo-logos/harbor-city-fc.svg",
+  BC: "/demo-logos/bay-city-basketball.svg",
+  PT: "/demo-logos/pro-tour.svg",
+  DC: "/demo-logos/desert-city-hockey.svg",
+};
+
+/** The demo brands' logos (public/demo-logos/brands), by brand name. */
+const BRAND_LOGO_NAMES = ["Ashgrove Insurance", "Brayfield Motors", "Copperden Brewing", "Hollisvane Foods", "Lumbrae Bank", "Marrowind Coffee", "Northstar", "Pinemark Outdoor", "Saltwell Snacks", "Sennet & Oak", "Tidecrest Apparel"];
+const brandSlug = (name: string) => name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-");
+const BRAND_LOGOS = new Map(BRAND_LOGO_NAMES.flatMap((name) => {
+  const src = `/demo-logos/brands/${brandSlug(name)}.svg`;
+  // Also by Instagram handle, as the social tables show brands: "@copperdenbrewing".
+  return [[name, src], [`@${name.toLowerCase().replace(/[^a-z0-9]/g, "").replace("and", "")}`, src], [`@${name.toLowerCase().replace(/[^a-z0-9]/g, "")}`, src]] as [string, string][];
+}));
+/** A brand's logo by name or Instagram handle, if the demo has one. */
+export const brandLogo = (nameOrHandle: string) => BRAND_LOGOS.get(nameOrHandle);
+
+/** A small logo image that fills its tile or badge. */
+// eslint-disable-next-line @next/next/no-img-element -- tiny static SVGs; next/image adds nothing here.
+export const LogoImg = ({ src }: { src: string }) => <img src={src} alt="" />;
+
+/** Brand or team tile: the logo when there is one, otherwise initials stand in for it. */
+export const Tile = ({ children, tone, round, logo: given }: { children: ReactNode; tone?: string; round?: boolean; logo?: string }) => {
+  const logo = given ?? (typeof children === "string" ? DEMO_LOGOS[children] : undefined);
+  if (logo) {
+    return <i className={p.tile} data-round={round || undefined} data-logo><LogoImg src={logo} /></i>;
+  }
+  return <i className={p.tile} data-round={round || undefined} style={tone ? { background: tone } : undefined}>{children}</i>;
+};
 export const Meter = ({ value, color }: { value: number; color?: string }) => <i className={p.meter}><i style={{ width: `${value}%`, background: color }} /></i>;
 
 export const DropZone = ({ title, note }: { title: string; note: string }) => (

@@ -1,0 +1,10 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' width='200' height='200'>
+<circle cx='100' cy='100' r='100' fill='#1F6B45'/>
+<circle cx='100' cy='100' r='88' fill='none' stroke='#FFFFFF' stroke-width='4'/>
+
+<line x1='86' y1='38' x2='86' y2='138' stroke='#FFFFFF' stroke-width='7' stroke-linecap='round'/>
+<path d='M89 40 L140 56 L89 72 Z' fill='#F2C94C'/>
+<ellipse cx='100' cy='140' rx='46' ry='9' fill='#155234'/>
+<circle cx='116' cy='128' r='11' fill='#FFFFFF'/>
+<text x='100' y='166' text-anchor='middle' font-family='Arial Black, Arial, Helvetica, sans-serif' font-weight='900' font-size='14' fill='#FFFFFF' letter-spacing='2'>PRO TOUR</text>
+</svg>
