@@ -408,7 +408,7 @@ function LeadCard({ lead, dragging, style }: { lead: Lead; dragging?: boolean; s
     >
       <p className={s.leadTop}>{brandLogo(lead.name) ? <i data-logo><LogoImg src={brandLogo(lead.name) ?? ""} /></i> : <i style={{ background: lead.color }}>{lead.name[0]}</i>}<b>{lead.name}</b><b>${lead.value}K</b></p>
       <p className={s.leadMid}><span>{lead.who}</span><span data-hot={lead === NORTHSTAR || undefined}>{lead.note}</span></p>
-      <p className={s.leadOwner}>{lead.owner ? <><i>{initials(lead.owner)}</i>{lead.owner}</> : "Unowned"}</p>
+      <p className={s.leadOwner}>{lead.owner ? <>{lead.owner === "Alex Rivera" ? <i data-photo><LogoImg src="/hero/demo/alex-rivera.jpg" /></i> : <i>{initials(lead.owner)}</i>}{lead.owner}</> : "Unowned"}</p>
     </div>
   );
 }

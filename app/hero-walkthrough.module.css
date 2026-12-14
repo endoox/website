@@ -90,6 +90,7 @@
 .org svg { margin-left: auto; width: calc(var(--u) * 13); height: calc(var(--u) * 13); }
 .org[data-user] { margin-top: calc(var(--u) * 8); padding: calc(var(--u) * 12) calc(var(--u) * 16); border-top: 1px solid rgb(255 255 255 / 12%); }
 .org[data-user] > span { border-radius: 50%; }
+.userPhoto { flex: none; width: calc(var(--u) * 34); height: calc(var(--u) * 34); border-radius: 50%; object-fit: cover; }
 .sidebar ol { margin: 0; padding: 0; list-style: none; }
 .sidebar > ol { flex: 1; min-height: 0; }
 .navItem {

@@ -254,7 +254,10 @@ export function HeroWalkthrough({ label }: { label: string }) {
                     <span className="endodeals">endo<span>deals</span></span>
                   </p>
                   <NavList items={ENDODEALS_NAV} active={active} view={view} open={open} play={jumpTo} />
-                  <p className={styles.org} data-user><span>AR</span><b>Alex Rivera<em>Admin in HS</em></b><Icon name="updown" /></p>
+                  <p className={styles.org} data-user>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a small static photo */}
+                    <img className={styles.userPhoto} src="/hero/demo/alex-rivera.jpg" alt="" />
+                    <b>Alex Rivera<em>Admin in HS</em></b><Icon name="updown" /></p>
                 </div>
               </nav>
 
