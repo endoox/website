@@ -242,7 +242,10 @@ export function HeroWalkthrough({ label }: { label: string }) {
             <div className={styles.body}>
               <nav className={styles.sidebar} aria-label="endo demo">
                 <p className={styles.logoRow}><Image className={styles.logo} src="/brand/endo-logo-white.png" alt="endo" width={872} height={374} /><Icon name="panel" /></p>
-                <p className={styles.org}><span>H</span><b>Harbor Sports<em>Admin</em></b><Icon name="updown" /></p>
+                <p className={styles.org}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a tiny static SVG */}
+                  <img className={styles.orgIcon} src="/demo-logos/harbor-sports.svg" alt="" />
+                  <b>Harbor Sports<em>Admin</em></b><Icon name="updown" /></p>
                 <NavList items={NAV} active={active} view={view} open={open} play={jumpTo} />
                 {/* endodeals is its own section at the foot of the app's sidebar. */}
                 <div className={styles.foot}>

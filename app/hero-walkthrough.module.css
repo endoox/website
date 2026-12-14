@@ -84,6 +84,7 @@
 .logo { width: calc(var(--u) * 62); height: auto; }
 .org { display: flex; align-items: center; gap: calc(var(--u) * 10); margin: 0; padding: calc(var(--u) * 10) calc(var(--u) * 16) calc(var(--u) * 14); }
 .org > span { display: grid; place-items: center; flex: none; width: calc(var(--u) * 34); height: calc(var(--u) * 34); border-radius: calc(var(--u) * 9); background: #fff; color: var(--sidebar-deep); font-size: calc(var(--u) * 13); font-weight: 700; }
+.orgIcon { flex: none; width: calc(var(--u) * 34); height: calc(var(--u) * 34); border-radius: calc(var(--u) * 9); box-shadow: 0 0 0 1px rgb(255 255 255 / 22%); }
 .org b { display: grid; min-width: 0; font-weight: 600; line-height: 1.25; white-space: nowrap; }
 .org em { color: rgb(255 255 255 / 75%); font-size: calc(var(--u) * 12); font-style: normal; font-weight: 400; }
 .org svg { margin-left: auto; width: calc(var(--u) * 13); height: calc(var(--u) * 13); }
