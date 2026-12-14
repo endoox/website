@@ -111,7 +111,7 @@ export const FAQ = [
   {
     question: "Is agency data secure?",
     // Matches sections 4.3, 5.2, 5.3 and 12 of the terms (app/terms/page.tsx); keep the two in step.
-    answer: "Yes. An agency's deals are confidential: endo uses them only to run the service, and no one else will ever see them. The only data endo uses beyond that is aggregated and anonymized, so it can never identify an agency, an athlete or a brand. Everything is stored on secure cloud infrastructure.",
+    answer: "Yes. An agency's deals are confidential. Any data endo uses beyond running the service is aggregated and anonymized, so it can never identify an agency, an athlete or a brand. Everything is stored on secure cloud infrastructure.",
   },
   {
     question: "What does endo cost?",
