@@ -123,7 +123,7 @@ export const FAQ = [
   },
   {
     question: "How and when do partners get paid?",
-    answer: "Partners earn 25% of the revenue endo collects from each agency they introduce during that agency's first year, paid quarterly.",
+    answer: "Partners earn 25% of the revenue endo collects from each agency they introduce during that agency's first year, paid quarterly. Payout dates are March 31, June 30, September 30 and December 31.",
   },
 ] as const;
 
