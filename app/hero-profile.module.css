@@ -66,7 +66,9 @@ button.link:hover { text-decoration: underline; }
 /* A real logo in place of initials: no fill behind it, the round SVG fills the tile. */
 .tile[data-logo] { overflow: hidden; border-radius: 50%; background: none; }
 .tile[data-logo] img, .band > i[data-logo] img { display: block; width: 100%; height: 100%; }
-.band > i[data-logo] { overflow: hidden; border: 0; opacity: 1; }
+/* Team logos sit in the banner like a watermark: a little bigger, softened and tinted by the banner behind. */
+.band > i[data-logo] { top: calc(var(--u) * 14); right: calc(var(--u) * 14); width: calc(var(--u) * 52); height: calc(var(--u) * 52); overflow: visible; border: 0; opacity: .82; mix-blend-mode: multiply; filter: saturate(.85); }
+.talentCard[data-kit] .band > i[data-logo] { top: calc(var(--u) * 34); width: calc(var(--u) * 40); height: calc(var(--u) * 40); }
 .meter { display: block; height: calc(var(--u) * 6); overflow: hidden; border-radius: calc(var(--u) * 99); background: #eceef3; }
 .meter > i { display: block; height: 100%; border-radius: calc(var(--u) * 99); background: var(--navy); }
 .drop { display: flex; align-items: center; gap: calc(var(--u) * 14); padding: calc(var(--u) * 14) calc(var(--u) * 16); border: 1px dashed #c3cad8; border-radius: calc(var(--u) * 12); }
