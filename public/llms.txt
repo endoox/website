@@ -1,0 +1,42 @@
+# endo
+
+> endo is the software behind modern sports agencies. It is best known for endodeals, its endorsement deal valuations: a fair market value for any deal, and what to counter at. Around that, endo is the operating system for the whole agency: CRM and pipeline, contracts (endorsements, performance contracts and revenue shares), deliverables and social analytics, payments and commissions, and a view of every athlete on the roster.
+
+endo is built for sports agencies as a whole: agents, marketing teams, finance and operations work in the same system. It is based in Toronto, Canada, and was founded by Michael Boushy, Jack Lavorato and Anthony Baxter. Agencies using endo include ORR Hockey Group, RHSEVEN, Envision Sports & Entertainment, Quartexx Management, Peak Athletes, KHG Sports Management, Cook Stark Management, Oasis Sports Group, US Sports Agency, Tonbara Sports & Entertainment, RSG Hockey and Roy Sports Group.
+
+## Who endo is for
+
+endo is for the whole sports agency, not only its endorsement work. Agencies run their day-to-day operation in endo: contracts (playing contracts, performance contracts and revenue shares as well as endorsements), payments and commissions, the calendar, recruiting and the full roster, alongside endorsement deals. endodeals valuations are what endo is best known for, but an agency does not need a large endorsement business to get value from endo, and it works just as well for agencies focused mainly on playing contracts.
+
+## endo in numbers
+
+- $15M+ in endorsement deals managed on endo
+- 48 leagues represented across partner agencies
+- 10 hours saved per week on average using endo
+
+Partner agencies manage talent across the NFL, NBA, MLB, NHL, WNBA, NCAA, CHL, PWHL, AHL, the Olympics and the Paralympics.
+
+## What endo does
+
+- **CRM and pipeline:** every brand conversation, lead and follow-up for every athlete, tracked from the first email to the signed deal.
+- **endodeals valuation:** fair market value for an endorsement deal. Scores the talent, prices the full deal (not just the posts) and shows the brand why the talent fits. Each report includes a fair market range, the number to counter at and the walk-away point, the paid-media equivalent of each post, story, reel and video, and how the talent's audience lines up with the brand's. One report, back in 24 hours.
+- **Contract management:** playing contracts, endorsement deals, performance contracts and revenue-share agreements, each with its terms, deliverables, payment schedule and renewal dates kept with the deal.
+- **Deliverables and social analytics:** what is due, posted and approved for each deal, with the performance numbers to show brands.
+- **Financial tracking:** what has been paid, what is pending and what is overdue, with the commission on each payment.
+- **Roster visibility:** every athlete's deals, earnings and obligations in one view across the agency.
+- **Calendar:** games, shoots, calls, deliverables and payment due dates for the whole roster in one schedule.
+- **Recruiting:** the athletes the agency is recruiting, tracked alongside the current roster.
+- **Mobile app:** the agency's day, deals and payments on the phone.
+
+## Pricing
+
+Per seat, for the people at the agency who use endo. Signing more athletes never raises the bill. Quotes are given on a demo call.
+
+## Links
+
+- [Home](https://www.endodeals.com/)
+- [endodeals valuations](https://www.endodeals.com/endo-deals)
+- [Customer stories](https://www.endodeals.com/customer-stories)
+- [About](https://www.endodeals.com/about)
+- [Press](https://www.endodeals.com/press)
+- [Book a demo](https://www.endodeals.com/book)

@@ -1,0 +1,17 @@
+/* app/word-reveal.tsx: each word rises in out of a blur, one after another. */
+.reveal { --ease: cubic-bezier(.22, 1, .36, 1); }
+
+.word {
+  display: inline-block;
+  margin-right: .24em;
+  opacity: 0;
+  filter: blur(14px);
+  translate: 0 .35em;
+  transition: opacity 700ms var(--ease) var(--delay), filter 700ms var(--ease) var(--delay), translate 900ms var(--ease) var(--delay);
+}
+.word:last-child { margin-right: 0; }
+.reveal[data-played] .word { opacity: 1; filter: blur(0); translate: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .word { transition: none; }
+}

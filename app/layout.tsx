@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 const title = "endo · The software behind the modern sports agency";
 const description =
-  "endo is the software behind modern sports agencies. Never miss a payment or deliverable, price every deal right, and get more time to do what you do best.";
+  "endo is the software behind modern sports agencies: endorsement deal valuations, plus one place to run the whole agency, from contracts and payments to deliverables and the roster.";
 
 // Site-wide defaults; pages override title and description. metadataBase makes relative URLs absolute
 // for search engines and link previews.

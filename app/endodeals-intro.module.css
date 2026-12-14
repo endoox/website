@@ -1,0 +1,70 @@
+/* endodeals intro (app/endodeals-intro.tsx). Black panel with a black-and-white sizzle behind it, the first to ride up over the hero video.
+   data-played on the section brings the question in word by word, then the answer. */
+.intro {
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --accent: #8fb6ea;
+  position: relative;
+  z-index: 2;
+  margin: 0 4px 4px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(110px, 12vw, 180px) max(24px, calc((100vw - 1240px) / 2));
+  overflow: clip;
+  border-radius: 30px;
+  background: #000;
+  color: #fff;
+  text-align: center;
+  scroll-margin-top: 80px;
+}
+
+.intro > :not(.sizzle) { position: relative; z-index: 1; }
+
+/* Full-bleed video with a dark wash, heaviest behind the words, so the type stays readable. */
+.sizzle { position: absolute; inset: 0; z-index: 0; }
+.sizzle video { width: 100%; height: 100%; object-fit: cover; }
+.sizzle::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 75% 65% at 50% 52%, rgb(0 0 0 / 70%), rgb(0 0 0 / 52%)), linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 45%)); }
+
+.question {
+  max-width: 1240px;
+  margin: 0 auto;
+  font-size: clamp(3.2rem, 8.4vw, 8.5rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: .98;
+  text-wrap: balance;
+}
+
+/* Each word rises in out of a blur, one after another. */
+.word {
+  display: inline-block;
+  margin-right: .24em;
+  opacity: 0;
+  filter: blur(14px);
+  translate: 0 .35em;
+  transition: opacity 700ms var(--ease) var(--delay), filter 700ms var(--ease) var(--delay), translate 900ms var(--ease) var(--delay);
+}
+/* "arbitrary?" takes the light blue of the endodeals wordmark below it. */
+.word:last-child { margin-right: 0; color: var(--accent); }
+.intro[data-played] .word { opacity: 1; filter: blur(0); translate: 0; }
+
+.answer { opacity: 0; translate: 0 18px; transition: opacity 800ms var(--ease) var(--answer-delay), translate 800ms var(--ease) var(--answer-delay); }
+.intro[data-played] .answer { opacity: 1; translate: 0; }
+
+.claim { --endodeals-accent: var(--accent); margin: clamp(36px, 4vw, 56px) 0 0; font-size: clamp(1.7rem, 3vw, 2.8rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.15; }
+.lede { max-width: 560px; margin: 20px auto 0; color: rgb(255 255 255 / 70%); font-size: clamp(1.02rem, 1.3vw, 1.15rem); line-height: 1.55; }
+.actions { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; }
+.button { --button-bg: #fff; color: #0b1233; }
+.button:hover { color: #0b1233; }
+.button > span:last-child { background: var(--blue, #4b7cd1); color: #fff; }
+.link { color: #fff; font-weight: 560; text-decoration: none; }
+.link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .intro { margin: 0 3px 3px; min-height: 90svh; padding: 96px 18px 72px; border-radius: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word, .answer { transition: none; }
+}

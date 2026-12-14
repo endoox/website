@@ -1,0 +1,13 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' width='200' height='200'>
+<circle cx='100' cy='100' r='100' fill='#0F2C4C'/>
+<circle cx='100' cy='100' r='88' fill='none' stroke='#E3B23C' stroke-width='4'/>
+
+<g fill='none' stroke='#E3B23C' stroke-width='11' stroke-linecap='round'>
+<circle cx='100' cy='50' r='11'/>
+<line x1='100' y1='61' x2='100' y2='142'/>
+<line x1='76' y1='78' x2='124' y2='78'/>
+<path d='M56 112 Q60 148 100 148 Q140 148 144 112'/>
+</g>
+<path d='M44 116 L56 100 L68 116 Z M132 116 L144 100 L156 116 Z' fill='#E3B23C'/>
+<text x='100' y='176' text-anchor='middle' font-family='Arial Black, Arial, Helvetica, sans-serif' font-weight='900' font-size='17' fill='#FFFFFF' letter-spacing='3'>HCFC</text>
+</svg>

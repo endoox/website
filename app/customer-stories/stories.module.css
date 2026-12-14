@@ -3,7 +3,7 @@
 
 .in { max-width: 1256px; margin: 0 auto; padding-inline: 28px; }
 
-.eyebrow { margin: 0 0 20px; color: var(--sky); font-size: .76rem; font-weight: 650; letter-spacing: .18em; text-transform: uppercase; }
+.eyebrow { margin: 0 0 20px; color: var(--sky); font-size: .76rem; font-weight: 650; letter-spacing: .01em; text-transform: lowercase; }
 
 /* ---------- Index: featured story (dark card) ---------- */
 .featuredWrap { padding-top: 108px; }
@@ -27,7 +27,7 @@
 .card h3 { margin: 22px 10px 10px; font-size: 1.3rem; font-weight: 500; letter-spacing: -.03em; line-height: 1.25; transition: color 180ms ease; }
 .card:hover h3 { color: var(--blue); }
 .card p { margin: 0 10px 20px; color: var(--muted); font-size: .92rem; line-height: 1.55; }
-.readMore { margin: auto 10px 0; color: var(--blue); font-size: .78rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+.readMore { margin: auto 10px 0; color: var(--blue); font-size: .78rem; font-weight: 650; letter-spacing: .01em; text-transform: lowercase; }
 
 /* ---------- Story: centered editorial header over a full-width cover ---------- */
 .hero { max-width: 1000px; padding-block: 64px 28px; text-align: center; }
