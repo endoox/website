@@ -31,6 +31,19 @@ const SECTIONS = [
   { id: "contact", label: "Contact" },
 ] as const;
 
+// "endodeals.com" in the intro email, as a link: on the page, and in the copy pasted into an email.
+// The lookbehind skips the domain inside an address like mike@endodeals.com.
+const SITE_URL = "https://www.endodeals.com";
+const SITE_MENTION = /(?<![@\w.])endodeals\.com/g;
+const withSiteLink = (text: string) =>
+  text.split(SITE_MENTION).flatMap((part, index) =>
+    index === 0 ? [part] : [<a key={index} href={SITE_URL} target="_blank" rel="noreferrer">endodeals.com</a>, part],
+  );
+const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const INTRO_HTML = escapeHtml(INTRO_TEMPLATE)
+  .replace(SITE_MENTION, `<a href="${SITE_URL}">endodeals.com</a>`)
+  .replace(/\n/g, "<br>");
+
 // The press list in the order set in content/partners.ts; any outlet not listed there follows, newest first.
 const pressInHubOrder = () => {
   const rank = (outlet: string) => {
@@ -185,10 +198,10 @@ export default function PartnersPage() {
                 <h3>Intro email</h3>
                 <div className={styles.templateActions}>
                   <a className={styles.secondary} href={introMailto}>Open in email ↗</a>
-                  <CopyButton className={styles.primary} text={INTRO_TEMPLATE} label="Copy intro" copiedLabel="Copied to clipboard" />
+                  <CopyButton className={styles.primary} text={INTRO_TEMPLATE} html={INTRO_HTML} label="Copy intro" copiedLabel="Copied to clipboard" />
                 </div>
               </div>
-              <pre>{INTRO_TEMPLATE}</pre>
+              <pre>{withSiteLink(INTRO_TEMPLATE)}</pre>
             </div>
             <div className={styles.template}>
               <div className={styles.templateHead}>

@@ -126,7 +126,8 @@ export function Greeting() {
 }
 
 // Copies text and briefly says so on the button.
-export function CopyButton({ text, label, copiedLabel = "Copied", className }: { text: string; label: ReactNode; copiedLabel?: string; className?: string }) {
+// With `html`, the copy also carries a rich version, so links stay links when pasted into an email.
+export function CopyButton({ text, html, label, copiedLabel = "Copied", className }: { text: string; html?: string; label: ReactNode; copiedLabel?: string; className?: string }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -136,7 +137,16 @@ export function CopyButton({ text, label, copiedLabel = "Copied", className }: {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(text);
+      if (html && typeof ClipboardItem !== "undefined") {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            "text/plain": new Blob([text], { type: "text/plain" }),
+            "text/html": new Blob([html], { type: "text/html" }),
+          }),
+        ]);
+      } else {
+        await navigator.clipboard.writeText(text);
+      }
       setCopied(true);
     } catch {
       // Clipboard can be blocked; the text is still on the page to copy by hand.
