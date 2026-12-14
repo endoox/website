@@ -27,7 +27,7 @@ const SBJ = PRESS.find((item) => item.outlet === "Sports Business Journal");
 
 const FEATURES = [
   { id: "pipeline", eyebrow: "CRM and pipeline", title: "Turn every conversation into momentum.", body: "Every brand conversation, lead and follow-up for every athlete, tracked from the first email to the signed deal." },
-  { id: "contracts", eyebrow: "Contract management", title: "Every agreement, term, and renewal in one place.", body: "Terms, deliverables, payment schedules and renewal dates live with the deal, not in someone's inbox.", cta: true },
+  { id: "contracts", eyebrow: "Contract management", title: "Every agreement, term, and renewal in one place.", body: "Endorsements, performance contracts and revenue shares, each with its terms, payment schedule and renewal dates kept with the deal, not in someone's inbox.", cta: true },
   { id: "deliverables", eyebrow: "Deliverables & Social Analytics", title: "Every post delivered, approved, and measured.", body: "Know what's due, what's posted and what's approved, with the numbers that prove it to brands." },
   { id: "financials", eyebrow: "Financial tracking", title: "Know exactly what is paid, pending, and overdue.", body: "See every payment as it lands, what's still owed, and the commission behind each one." },
   { id: "roster", eyebrow: "Roster visibility", title: "See the whole business behind your roster.", body: "Every athlete's deals, earnings and obligations in one view, for the whole agency." },
@@ -167,7 +167,7 @@ export default function Home() {
               The software behind <span>modern sports agencies</span>
             </h1>
             <p className={styles.heroSubhead}>
-              Never miss a payment or deliverable, price every deal right, and get more time to do what you do best.
+              Know what every endorsement deal is worth, then run your whole agency from one place.
             </p>
             <DemoButton className={styles.heroButton} />
           </div>
