@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
-import { Btn, Card, DropZone, Field, Icon, Info, LinkBtn, Meter, Seg, STORY_KIT, STORY_TAB, SubTabs, Table, Tile, type IconName, type OpenView } from "./hero-app-ui";
+import { brandLogo, Btn, Card, DropZone, Field, Icon, Info, LinkBtn, Meter, Seg, STORY_KIT, STORY_TAB, SubTabs, Table, Tile, type IconName, type OpenView } from "./hero-app-ui";
 import p from "./hero-profile.module.css";
 
 // Tyler Reid's profile in the hero demo: a copy of the endo app's talent profile, tab by tab (layout,
@@ -13,10 +13,10 @@ const TABS = ["Home", "Talent Info", "Playing Contract", "Financials", "Schedule
 const Face = ({ size }: { size?: "sm" | "md" }) => <Image className={p.face} data-size={size} src="/hero/demo/tyler-reid.jpg" alt="" width={192} height={192} />;
 const Club = () => <Tile round>HC</Tile>;
 const League = () => <Tile tone="#9b2c3a">CL</Tile>;
-const SO = <Tile tone="#2f8f83">S</Tile>;
-const CB = <Tile tone="#2b3a1d">C</Tile>;
+const SO = <Tile logo={brandLogo("Sennet & Oak")}>S</Tile>;
+const CB = <Tile logo={brandLogo("Copperden Brewing")}>C</Tile>;
 const KS = <Tile tone="#4a2fb0">K</Tile>;
-const LB = <Tile tone="#1d2b55">L</Tile>;
+const LB = <Tile logo={brandLogo("Lumbrae Bank")}>L</Tile>;
 
 export function TalentHeader({ tab, open }: { tab: string; open?: OpenView }) {
   const nav = useRef<HTMLElement>(null);

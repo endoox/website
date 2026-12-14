@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import { VALUATION_URL } from "@/lib/contact";
-import type { OpenView } from "./hero-app-ui";
+import { brandLogo, LogoImg, type OpenView } from "./hero-app-ui";
 import { EarnedMediaPage } from "./hero-earned-media";
 import { Profile } from "./hero-profile";
 import s from "./hero-scenes.module.css";
@@ -298,7 +298,7 @@ function MediaKit({ t }: SceneProps) {
               <div className={s.kitPart}>
                 <p className={s.eyebrow}>Brand partners</p>
                 <div className={s.kitPartners}>
-                  {KIT_PARTNERS.map(([mark, name]) => <p key={name}><span>{mark}</span>{name}</p>)}
+                  {KIT_PARTNERS.map(([mark, name]) => { const logo = brandLogo(name); return <p key={name}><span data-logo={logo ? true : undefined}>{logo ? <LogoImg src={logo} /> : mark}</span>{name}</p>; })}
                 </div>
               </div>
               <div className={s.kitPart}><span className={s.chip}>Created with endo</span></div>

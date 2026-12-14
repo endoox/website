@@ -1,6 +1,0 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' width='200' height='200'>
-<circle cx='100' cy='100' r='100' fill='#111214'/>
-<circle cx='100' cy='100' r='88' fill='none' stroke='#C6F432' stroke-width='4'/>
-
-<path d='M100 140 l-10 18 h9 l-5 16 l16 -22 h-9 l6 -12 z' fill='#C6F432'/><text x='100' y='122' text-anchor='middle' font-family='Arial Black, Arial, Helvetica, sans-serif' font-weight='900' font-size='62' fill='#C6F432' letter-spacing='-2'>KC</text>
-</svg>
