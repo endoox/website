@@ -264,7 +264,8 @@
 .pressStrip li img { width: auto; height: 19px; filter: grayscale(1); opacity: .45; mix-blend-mode: multiply; }
 .pressStrip a:hover { color: var(--ink); }
 .pressStrip li a:hover img { opacity: 1; }
-.pressStrip li[data-featured] img { height: 24px; filter: none; opacity: 1; }
+/* SBJ leads the row a touch larger, but grey like the rest (the hero pill keeps its red). */
+.pressStrip li[data-featured] img { height: 24px; }
 .proofRow .pressStrip li[data-tall] a { height: 32px; }
 .pressStrip li[data-tall] img { height: 32px; }
 @media (max-width: 760px) { .pressStrip { gap: 10px 24px; } .pressStrip > a { flex-basis: 100%; text-align: center; } .pressStrip li a { font-size: 1rem; } .pressStrip li img { height: 17px; } .pressStrip li[data-featured] img { height: 21px; } .pressStrip li[data-tall] a, .pressStrip li[data-tall] img { height: 28px; } }
@@ -454,7 +455,7 @@
 .testimonials { background: #fafbfc; }
 .testimonialsTop { margin-bottom: 56px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
 .testimonialsHeading { max-width: 620px; margin: 0; color: var(--ink); font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.18; }
-.testimonialsHeading span { display: block; color: #8a919c; }
+.testimonialsHeading span { display: block; color: var(--blue); }
 .testimonialGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 10px; }
 .testimonialGrid > * { margin-bottom: 10px; }
 /* Each card spans three rows of the grid (quote, link, person) so links and names line up across a row. */
