@@ -88,7 +88,7 @@ export const INTRO_TEMPLATE = `Hi [Name],
 
 I want to introduce you to Michael Boushy, co-founder of endo (endodeals.com). endo helps agents manage and value endorsement deals for their athletes, and they've already helped a lot of agencies do it.
 
-I know you mentioned [the problem they're dealing with, e.g. tracking deals and payments across spreadsheets]. That's exactly what endo solves, so I think the two of you should talk.
+I know you mentioned [the problem they're dealing with, e.g. tracking deals and payments across spreadsheets]. That's exactly what endo solves, so I think the two of you should talk. And since I'm sending you their way, you'll get your first month free.
 
 I've copied Mike here, or you can reach him directly at mike@endodeals.com or (647) 531-1492.
 
