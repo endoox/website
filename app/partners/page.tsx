@@ -22,10 +22,10 @@ export const metadata: Metadata = {
 };
 
 const SECTIONS = [
-  { id: "demo", label: "Demo" },
   { id: "key-points", label: "Key points" },
   { id: "one-pager", label: "One-pager" },
   { id: "proof", label: "Proof" },
+  { id: "demo", label: "Demo" },
   { id: "intro", label: "Make an intro" },
   { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
@@ -111,11 +111,6 @@ export default function PartnersPage() {
             </ul>
           </section>
 
-          <section id="demo" className={styles.section} aria-labelledby="demo-heading">
-            <h2 id="demo-heading" className={styles.visuallyHidden}>Demo</h2>
-            <DemoVideo video={video} />
-          </section>
-
           <section id="key-points" className={styles.section} aria-labelledby="key-points-heading">
             <SectionHead id="key-points-heading" index={1} title="Key points">What endo does for an agency, in the words agents use.</SectionHead>
             <ul className={styles.points}>
@@ -167,6 +162,11 @@ export default function PartnersPage() {
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section id="demo" className={styles.section} aria-labelledby="demo-heading">
+            <h2 id="demo-heading" className={styles.visuallyHidden}>Demo</h2>
+            <DemoVideo video={video} />
           </section>
 
           <section id="intro" className={styles.section} aria-labelledby="intro-heading">
