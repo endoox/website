@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' width='200' height='200'>
+<circle cx='100' cy='100' r='100' fill='#B3262E'/>
+<circle cx='100' cy='100' r='88' fill='none' stroke='#FFFFFF' stroke-width='4'/>
+
+<g fill='none' stroke='#FFD5D7' stroke-width='3' stroke-dasharray='6 5' opacity='0.8'>
+<path d='M40 50 Q70 100 40 150'/><path d='M160 50 Q130 100 160 150'/></g><text x='100' y='122' text-anchor='middle' font-family='Arial Black, Arial, Helvetica, sans-serif' font-weight='900' font-size='62' fill='#FFFFFF' letter-spacing='-2'>OB</text>
+</svg>

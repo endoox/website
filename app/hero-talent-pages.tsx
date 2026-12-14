@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Btn, Card, Icon, Info, Meter, Pager, Seg, STORY_KIT, SubTabs, Table, Tile, type OpenView } from "./hero-app-ui";
+import { Btn, Card, DEMO_LOGOS, Icon, Info, Meter, Pager, Seg, STORY_KIT, SubTabs, Table, Tile, type OpenView } from "./hero-app-ui";
 import p from "./hero-profile.module.css";
 
 // The three pages under "Talent" in the endo app's sidebar: Roster, Media Kits and Social Analytics.
@@ -27,7 +27,14 @@ const ROSTER: Talent[] = [
 ];
 
 const Band = ({ talent, children }: { talent: Talent; children?: React.ReactNode }) => (
-  <div className={p.band}><i>{talent.mark}</i>{children}<Image src={photo(talent.name)} alt="" width={160} height={160} /></div>
+  <div className={p.band}>
+    <i data-logo={DEMO_LOGOS[talent.mark] ? true : undefined}>
+      {DEMO_LOGOS[talent.mark] ? (
+        // eslint-disable-next-line @next/next/no-img-element -- a tiny static SVG; next/image adds nothing here.
+        <img src={DEMO_LOGOS[talent.mark]} alt="" />
+      ) : talent.mark}
+    </i>
+    {children}<Image src={photo(talent.name)} alt="" width={160} height={160} /></div>
 );
 
 /* ---------- Roster ---------- */

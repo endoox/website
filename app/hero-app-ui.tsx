@@ -153,10 +153,27 @@ export function Table({ cols, head, rows, add, total, right = [], boxed, hide }:
   );
 }
 
-/** Brand or team tile: initials stand in for logos. */
-export const Tile = ({ children, tone, round }: { children: ReactNode; tone?: string; round?: boolean }) => (
-  <i className={p.tile} data-round={round || undefined} style={tone ? { background: tone } : undefined}>{children}</i>
-);
+/** The demo teams' and talent's logos (public/demo-logos), by the initials the mockups use for them. */
+export const DEMO_LOGOS: Record<string, string> = {
+  HC: "/demo-logos/harbor-city-fc.svg",
+  BC: "/demo-logos/bay-city-basketball.svg",
+  MA: "/demo-logos/mateo-abernathy.svg",
+  PT: "/demo-logos/pro-tour.svg",
+  OB: "/demo-logos/owen-beaumont.svg",
+  DC: "/demo-logos/desert-city-hockey.svg",
+  KC: "/demo-logos/kenji-castellano.svg",
+  RC: "/demo-logos/rafael-castellano.svg",
+};
+
+/** Brand or team tile: the logo when there is one, otherwise initials stand in for it. */
+export const Tile = ({ children, tone, round }: { children: ReactNode; tone?: string; round?: boolean }) => {
+  const logo = typeof children === "string" ? DEMO_LOGOS[children] : undefined;
+  if (logo) {
+    // eslint-disable-next-line @next/next/no-img-element -- a tiny static SVG; next/image adds nothing here.
+    return <i className={p.tile} data-round={round || undefined} data-logo><img src={logo} alt="" /></i>;
+  }
+  return <i className={p.tile} data-round={round || undefined} style={tone ? { background: tone } : undefined}>{children}</i>;
+};
 export const Meter = ({ value, color }: { value: number; color?: string }) => <i className={p.meter}><i style={{ width: `${value}%`, background: color }} /></i>;
 
 export const DropZone = ({ title, note }: { title: string; note: string }) => (
