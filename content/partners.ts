@@ -31,7 +31,7 @@ export const ENTRY = {
   title: "Welcome to endo partners",
   line: "We've been lucky: so many of you have been helping us grow without being paid for it. We think that should change.",
   // Called out on its own under the line.
-  offer: "Earn up to 33% of all revenue you bring to endo.",
+  offer: "Earn 25% of the first year's revenue from every agency you bring to endo, and they get their first month free.",
 };
 
 // ---------- Hub ----------
@@ -115,7 +115,7 @@ export const FAQ = [
   },
   {
     question: "What does endo cost?",
-    answer: "Pricing depends on the agency's size and needs. Mike will walk them through it on the first call.",
+    answer: "Pricing depends on the agency's size and needs. Mike will walk them through it on the first call. Agencies you introduce get their first month free.",
   },
   {
     question: "What happens after I make an intro?",
@@ -123,7 +123,7 @@ export const FAQ = [
   },
   {
     question: "How and when do partners get paid?",
-    answer: "Partners earn up to 33% of the revenue endo collects from the agencies they introduce, paid quarterly.",
+    answer: "Partners earn 25% of the revenue endo collects from each agency they introduce during that agency's first year, paid quarterly.",
   },
 ] as const;
 
