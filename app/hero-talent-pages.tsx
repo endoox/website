@@ -24,12 +24,12 @@ type Talent = { name: string; line: string; mark: string; deals: number; reach: 
 const ROSTER: Talent[] = [
   { name: TYLER, line: "Harbor City FC", mark: "HC", deals: 3, reach: "600K", value: "$125K", brands: [["Sennet & Oak", "$55K"], ["Copperden Brewing", "$40K"]] },
   { name: "Marcus Beaumont", line: "Bay City Basketball", mark: "BC", deals: 2, reach: "198.0K", value: "$395.4K", brands: [["Tidecrest Apparel", "$95K"], ["Copperden Brewing", "$45K"]] },
-  { name: "Mateo Abernathy", line: "Creator · Football", mark: "", deals: 2, reach: "3.0M", value: "≈$278.8K", brands: [["Pinemark Outdoor", "$69.7K"], ["Hollisvane Foods", "$34.8K"]] },
+  { name: "Maya Abernathy", line: "Creator · Football", mark: "", deals: 2, reach: "3.0M", value: "≈$278.8K", brands: [["Pinemark Outdoor", "$69.7K"], ["Hollisvane Foods", "$34.8K"]] },
   { name: "Lena Beaumont", line: "Golf · Pro Tour", mark: "PT", deals: 2, reach: "1.0M", value: "≈$530.2K", brands: [["Ashgrove Insurance", "$173.1K"], ["Marrowind Coffee", "$173.1K"]] },
   { name: "Owen Beaumont", line: "Broadcaster · Baseball", mark: "", deals: 2, reach: "421.2K", value: "$285K", brands: [["Lumbrae Bank", "$130K"], ["Brightquay Mobile", "$15K"]] },
   { name: "Darius Castellano", line: "Desert City Hockey", mark: "DC", deals: 2, reach: "486.0K", value: "$210K", brands: [["Copperden Brewing", "$70K"], ["Kelloway Sports Drink", "$20K"]] },
   { name: "Kenji Castellano", line: "Creator · Fitness", mark: "", deals: 3, reach: "306.0K", value: "≈$569.2K", brands: [["Brayfield Motors", "$136.1K"], ["Oxlight Energy", "$71.3K"]] },
-  { name: "Rafael Castellano", line: "Broadcaster · Golf", mark: "", deals: 3, reach: "615.6K", value: "$270K", brands: [["Saltwell Snacks", "$140K"], ["Brightquay Mobile", "$90K"]] },
+  { name: "Sofia Castellano", line: "Broadcaster · Golf", mark: "", deals: 3, reach: "615.6K", value: "$270K", brands: [["Saltwell Snacks", "$140K"], ["Brightquay Mobile", "$90K"]] },
 ];
 
 const Band = ({ talent, children }: { talent: Talent; children?: React.ReactNode }) => (
@@ -86,9 +86,9 @@ const KITS: [talent: string, title: string, state: string, viewers: number, visi
   ["Marcus Beaumont", "Marcus Beaumont kit 1", "Live", 12, 21, 4, "Password", "Dec 9, 2026"],
   ["Owen Beaumont", "Owen Beaumont kit 1", "Draft", 0, 0, 0, "Anyone with the link", "Never"],
   ["Lena Beaumont", "Partnership deck", "Live", 9, 13, 3, "Anyone with the link", "Dec 4, 2026"],
-  ["Rafael Castellano", "Partnership deck", "Live", 9, 13, 2, "Password", "Nov 30, 2026"],
+  ["Sofia Castellano", "Partnership deck", "Live", 9, 13, 2, "Password", "Nov 30, 2026"],
   ["Darius Castellano", "Brand pitch", "Live", 10, 16, 3, "Anyone with the link", "Dec 10, 2026"],
-  ["Mateo Abernathy", "Creator kit", "Live", 31, 48, 9, "Anyone with the link", "Dec 11, 2026"],
+  ["Maya Abernathy", "Creator kit", "Live", 31, 48, 9, "Anyone with the link", "Dec 11, 2026"],
   ["Kenji Castellano", "Partnership deck", "Expired", 3, 4, 0, "Anyone with the link", "Oct 2, 2026"],
 ];
 
@@ -119,7 +119,7 @@ export function MediaKits({ open }: { open: OpenView }) {
         </>
       ) : (
         <div className={p.cards}>
-          {([["Game day creators", ["Tyler Reid", "Mateo Abernathy", "Kenji Castellano"]], ["Golf partnerships", ["Lena Beaumont", "Rafael Castellano"]]] as const).map(([title, names]) => (
+          {([["Game day creators", ["Tyler Reid", "Maya Abernathy", "Kenji Castellano"]], ["Golf partnerships", ["Lena Beaumont", "Sofia Castellano"]]] as const).map(([title, names]) => (
             <Card key={title} title={title}><p className={p.copy}>{names.length} talent · Anyone with the link</p><p className={p.faces}>{names.map((name) => <Face key={name} name={name} />)}</p></Card>
           ))}
         </div>
@@ -134,22 +134,22 @@ type Row = [name: string, line: string, followers: string, rate: string, likes: 
 const SOCIALS: Record<string, { total: number; rows: Row[] }> = {
   Instagram: { total: 24, rows: [
     ["Lena Beaumont", "Golf · Pro Tour", "1.0M", "4.80%", "46.1K", "1.5K", "456", "90%", "6"],
-    ["Rafael Castellano", "Broadcaster · Golf", "615.6K", "4.10%", "24.2K", "840", "391", "87%", "5"],
+    ["Sofia Castellano", "Broadcaster · Golf", "615.6K", "4.10%", "24.2K", "840", "391", "87%", "5"],
     ["Darius Castellano", "Desert City Hockey", "486.0K", "5.20%", "24.7K", "790", "412", "91%", "4"],
     ["Owen Beaumont", "Broadcaster · Baseball", "421.2K", "3.90%", "15.8K", "610", "508", "84%", "3"],
   ] },
   TikTok: { total: 14, rows: [
-    ["Mateo Abernathy", "Creator · Football", "600.0K", "7.40%", "41.0K", "1.9K", "622", "94%", "4"],
+    ["Maya Abernathy", "Creator · Football", "600.0K", "7.40%", "41.0K", "1.9K", "622", "94%", "4"],
     [TYLER, "Harbor City FC", "412.0K", "6.80%", "18.6K", "640", "318", "92%", "2"],
     ["Kenji Castellano", "Creator · Fitness", "306.0K", "8.10%", "23.5K", "980", "540", "96%", "5"],
   ] },
-  YouTube: { total: 1, rows: [["Mateo Abernathy", "Creator · Football", "2.1M", "3.60%", "71.4K", "3.2K", "204", "89%", "3"]] },
+  YouTube: { total: 1, rows: [["Maya Abernathy", "Creator · Football", "2.1M", "3.60%", "71.4K", "3.2K", "204", "89%", "3"]] },
 };
 const PLATFORM_OPTIONS = [["Instagram", "instagram"], ["TikTok", "tiktok"], ["YouTube", "youtube"]] as const;
 const LEADS: [handle: string, talent: string, posts: string, reach: string, lift: string, last: string][] = [
   ["@stridemarkrunning", TYLER, "2", "188.0K", "12%", "Oct 25, 2026"],
   ["@pellharborwater", TYLER, "1", "188.0K", "8%", "Oct 8, 2026"],
-  ["@wrenfieldgaming", "Mateo Abernathy", "1", "300.0K", "21%", "Oct 2, 2026"],
+  ["@wrenfieldgaming", "Maya Abernathy", "1", "300.0K", "21%", "Oct 2, 2026"],
   ["@ardlowwatches", "Lena Beaumont", "1", "1.0M", "4%", "Sep 18, 2026"],
   ["@corvanefitness", "Kenji Castellano", "1", "306.0K", "33%", "Sep 6, 2026"],
 ];
@@ -214,14 +214,14 @@ export function SocialAnalytics({ open }: { open: OpenView }) {
               <div>
                 <span>Engagement on sponsored posts <Info /></span>
                 <p><b>1.6M</b> 16.7K per post</p>
-                <div className={p.topShare}>{([["Lena Beaumont", "276.6K", 17], ["Darius Castellano", "98.8K", 6], ["Rafael Castellano", "121.0K", 8], ["Owen Beaumont", "47.4K", 3]] as const).map(([name, value, share]) => <div key={name}><p><b>{name}</b>{value} · {share}%</p><Meter value={share * 5} /></div>)}</div>
+                <div className={p.topShare}>{([["Lena Beaumont", "276.6K", 17], ["Darius Castellano", "98.8K", 6], ["Sofia Castellano", "121.0K", 8], ["Owen Beaumont", "47.4K", 3]] as const).map(([name, value, share]) => <div key={name}><p><b>{name}</b>{value} · {share}%</p><Meter value={share * 5} /></div>)}</div>
               </div>
               {[["Sponsored posts", "96", "On Instagram"], ["Talent posting", "21", "Of 24 with Instagram linked"], ["Brands tagged", "18", "Ranked in Sponsored brand partners"]].map(([label, value, note]) => <div key={label}><span>{label} <Info /></span><b>{value}</b><span>{note}</span></div>)}
             </div>
             <div className={p.pair}>
               <Card title="Sponsored posts by talent" note="21" flush>
                 <Table cols="2.2fr .7fr 1.1fr .9fr 1.2fr" right={[1, 2, 3, 4]} hide={[4]} head={["Talent", "Posts", "Engagement", "Reach", "Last post"]}
-                  rows={[["Lena Beaumont", "6", "276.6K", "1.0M", "Nov 29, 2026"], ["Rafael Castellano", "5", "121.0K", "615.6K", "Nov 22, 2026"], [TYLER, "4", "35.2K", "188.0K", "Oct 25, 2026"], ["Darius Castellano", "4", "98.8K", "486.0K", "Nov 14, 2026"], ["Owen Beaumont", "3", "47.4K", "421.2K", "Nov 3, 2026"]].map(([name, ...rest]) => [<span key="n" className={p.brand}><Face name={name} /><b>{name}</b></span>, ...rest])} />
+                  rows={[["Lena Beaumont", "6", "276.6K", "1.0M", "Nov 29, 2026"], ["Sofia Castellano", "5", "121.0K", "615.6K", "Nov 22, 2026"], [TYLER, "4", "35.2K", "188.0K", "Oct 25, 2026"], ["Darius Castellano", "4", "98.8K", "486.0K", "Nov 14, 2026"], ["Owen Beaumont", "3", "47.4K", "421.2K", "Nov 3, 2026"]].map(([name, ...rest]) => [<span key="n" className={p.brand}><Face name={name} /><b>{name}</b></span>, ...rest])} />
                 <Pager text="1–5 of 21" pages={["1", "2", "3"]} />
               </Card>
               <Card title="Sponsored brand partners" note="18" info flush>
