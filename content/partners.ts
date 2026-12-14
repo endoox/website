@@ -49,7 +49,7 @@ export const KEY_POINTS = [
 
 // Press cards in the Proof section, in this order, by outlet name as written in lib/press.ts.
 // Outlets not listed here follow, newest first.
-export const PRESS_ORDER = ["Sports Business Journal", "BetaKit", "PressBeta", "Dealroom"] as const;
+export const PRESS_ORDER = ["Sports Business Journal", "BetaKit", "PressBeta", "Dealroom", "Morrissette Entrepreneurship"] as const;
 
 // The one-pager as a PDF in public/resources. Rebuild it after changing ONE_PAGER: run `npm run dev`,
 // then `npm run partners:pdf` (see content/README.md).
