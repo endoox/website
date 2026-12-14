@@ -162,7 +162,7 @@ export const DEMO_LOGOS: Record<string, string> = {
 };
 
 /** The demo brands' logos (public/demo-logos/brands), by brand name. */
-const BRAND_LOGO_NAMES = ["Ashgrove Insurance", "Brayfield Motors", "Copperden Brewing", "Hollisvane Foods", "Lumbrae Bank", "Marrowind Coffee", "Pinemark Outdoor", "Saltwell Snacks", "Sennet & Oak", "Tidecrest Apparel"];
+const BRAND_LOGO_NAMES = ["Ashgrove Insurance", "Brayfield Motors", "Copperden Brewing", "Hollisvane Foods", "Lumbrae Bank", "Marrowind Coffee", "Northstar", "Pinemark Outdoor", "Saltwell Snacks", "Sennet & Oak", "Tidecrest Apparel"];
 const brandSlug = (name: string) => name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-");
 const BRAND_LOGOS = new Map(BRAND_LOGO_NAMES.flatMap((name) => {
   const src = `/demo-logos/brands/${brandSlug(name)}.svg`;

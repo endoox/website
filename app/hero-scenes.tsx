@@ -87,7 +87,7 @@ function DealHeader({ tab }: { tab: string }) {
     <header className={s.pageHead}>
       <p className={s.crumbs}>← Contracts <span>/</span> Northstar × Tyler Reid</p>
       <div className={s.deal}>
-        <span className={s.brandMark}>N</span>
+        <span className={s.brandMark} data-logo><LogoImg src={brandLogo("Northstar") ?? ""} /></span>
         <div>
           <h3>Northstar × Tyler Reid</h3>
           <p>Brand endorsement · <b>Active</b></p>
@@ -406,7 +406,7 @@ function LeadCard({ lead, dragging, style }: { lead: Lead; dragging?: boolean; s
       data-dragging={dragging || undefined}
       style={style}
     >
-      <p className={s.leadTop}><i style={{ background: lead.color }}>{lead.name[0]}</i><b>{lead.name}</b><b>${lead.value}K</b></p>
+      <p className={s.leadTop}>{brandLogo(lead.name) ? <i data-logo><LogoImg src={brandLogo(lead.name) ?? ""} /></i> : <i style={{ background: lead.color }}>{lead.name[0]}</i>}<b>{lead.name}</b><b>${lead.value}K</b></p>
       <p className={s.leadMid}><span>{lead.who}</span><span data-hot={lead === NORTHSTAR || undefined}>{lead.note}</span></p>
       <p className={s.leadOwner}>{lead.owner ? <><i>{initials(lead.owner)}</i>{lead.owner}</> : "Unowned"}</p>
     </div>
