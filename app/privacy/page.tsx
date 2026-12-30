@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import pageStyles from "../page.module.css";
 import { SiteFooter, SiteHeader } from "../site-chrome";
 import styles from "../legal.module.css";
+import { LINKEDIN_ADS_ENABLED } from "@/lib/linkedin";
 import { shareMetadata } from "@/lib/share-metadata";
 
 export const metadata: Metadata = {
@@ -50,9 +51,13 @@ export default function PrivacyPage() {
           <p>All ownership and intellectual property rights in Third Party Content and its use is governed by separate third-party terms between you and the applicable third party. Any exchange of data between you and a third-party provider is solely between you and such third party.</p>
           <h3>1.4 Analytics Data</h3>
           <p>We may use Google Analytics or similar tools to collect anonymized usage data about how the platform is accessed and used. This data is used solely to analyze and improve the Services. You may opt out of Google Analytics by using the Google Analytics Opt-out Browser Add-on available at tools.google.com/dlpage/gaoptout.</p>
-          <h3 id="advertising-cookies">1.5 Advertising Cookies on Our Website</h3>
-          <p>If you accept advertising cookies, our website loads the LinkedIn Insight Tag. It sets cookies in your browser and sends LinkedIn information about your visit, such as the pages you view, the buttons you click, the referring page, your IP address, device and browser details, the time of your visit, and whether you submitted a form such as a demo request. We use it to measure how our LinkedIn ads perform and to show endo ads on LinkedIn to people who have visited our website. The reports LinkedIn gives us are aggregated and do not identify you.</p>
-          <p>The tag does not load unless you accept. You can change your choice at any time through &quot;Cookie settings&quot; at the bottom of our website. If you turn these cookies off, we stop loading the tag and delete the cookies it set on our website. LinkedIn handles information it has already received under its own <a href="https://www.linkedin.com/legal/privacy-policy" target="_blank" rel="noreferrer">Privacy Policy</a> and <a href="https://www.linkedin.com/legal/cookie-policy" target="_blank" rel="noreferrer">Cookie Policy</a>, which explain the controls it offers.</p>
+          {LINKEDIN_ADS_ENABLED && (
+            <>
+              <h3 id="advertising-cookies">1.5 Advertising Cookies on Our Website</h3>
+              <p>If you accept advertising cookies, our website loads the LinkedIn Insight Tag. It sets cookies in your browser and sends LinkedIn information about your visit, such as the pages you view, the buttons you click, the referring page, your IP address, device and browser details, the time of your visit, and whether you submitted a form such as a demo request. We use it to measure how our LinkedIn ads perform and to show endo ads on LinkedIn to people who have visited our website. The reports LinkedIn gives us are aggregated and do not identify you.</p>
+              <p>The tag does not load unless you accept. You can change your choice at any time through &quot;Cookie settings&quot; at the bottom of our website. If you turn these cookies off, we stop loading the tag and delete the cookies it set on our website. LinkedIn handles information it has already received under its own <a href="https://www.linkedin.com/legal/privacy-policy" target="_blank" rel="noreferrer">Privacy Policy</a> and <a href="https://www.linkedin.com/legal/cookie-policy" target="_blank" rel="noreferrer">Cookie Policy</a>, which explain the controls it offers.</p>
+            </>
+          )}
           <h2>2. How We Use Your Information</h2>
           <p>endo processes Your Content solely for the purpose of providing the Services and in accordance with your documented instructions as set forth in the Terms of Service. endo shall not use Your Content for any purpose other than providing the Services, except as follows:</p>
           <h3>2.1 Aggregated Usage Data</h3>

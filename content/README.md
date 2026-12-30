@@ -80,4 +80,4 @@ The hub's logo (`endo-logo-full-colour.png`) and the icon on the endo contact ca
 
 The hub deploys with the main site: merge to `main` and it goes out with the next deploy.
 
-The hub loads no tracking: the LinkedIn Insight Tag and the booking button that run on the rest of the site are switched off on `/partners`.
+The hub loads no tracking: the booking button on the rest of the site is switched off on `/partners`, and so is the LinkedIn Insight Tag whenever it is enabled (`lib/linkedin.ts`).

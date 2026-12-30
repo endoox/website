@@ -4,6 +4,7 @@ import "./globals.css";
 import { AdTracking } from "./ad-tracking";
 import { BookingWidget } from "./booking-widget";
 import { CookieConsent } from "./cookie-consent";
+import { LINKEDIN_ADS_ENABLED } from "@/lib/linkedin";
 import { JsonLd, ORGANIZATION } from "./structured-data";
 import { shareMetadata } from "@/lib/share-metadata";
 
@@ -41,9 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={ORGANIZATION} />
         {children}
         <BookingWidget />
-        <CookieConsent />
+        {LINKEDIN_ADS_ENABLED && <CookieConsent />}
         {/* Ad tracking; production only, so local dev visits stay out of the data. */}
-        {process.env.NODE_ENV === "production" && <AdTracking />}
+        {LINKEDIN_ADS_ENABLED && process.env.NODE_ENV === "production" && <AdTracking />}
       </body>
     </html>
   );
