@@ -1,0 +1,14 @@
+/* The advertising cookies prompt (app/cookie-consent.tsx), opposite the booking button.
+   Colors are spelled out because this sits outside the page wrapper that defines the site's variables. */
+.banner { position: fixed; left: 24px; bottom: 24px; z-index: 61; width: min(400px, calc(100vw - 48px)); padding: 20px; border: 1px solid #e3e8ef; border-radius: 20px; background: #fff; box-shadow: 0 12px 30px rgb(7 20 38 / 16%); color: #14213d; font-family: var(--font-geist-sans), Arial, sans-serif; }
+.banner:focus { outline: none; }
+.banner h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 600; letter-spacing: -.02em; }
+.banner p { margin: 0 0 14px; color: #3d4450; font-size: .9rem; line-height: 1.5; }
+.banner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.actions button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #14213d; color: #fff; font-size: .92rem; font-weight: 560; cursor: pointer; transition: background-color 160ms ease; }
+.actions button:hover { background: #2a3f8f; }
+
+@media (max-width: 640px) {
+  .banner { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 16px; }
+}

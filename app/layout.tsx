@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AdTracking } from "./ad-tracking";
 import { BookingWidget } from "./booking-widget";
+import { CookieConsent } from "./cookie-consent";
 import { JsonLd, ORGANIZATION } from "./structured-data";
 import { shareMetadata } from "@/lib/share-metadata";
 
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={ORGANIZATION} />
         {children}
         <BookingWidget />
+        <CookieConsent />
         {/* Ad tracking; production only, so local dev visits stay out of the data. */}
         {process.env.NODE_ENV === "production" && <AdTracking />}
       </body>
