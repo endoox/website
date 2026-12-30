@@ -7,6 +7,18 @@
 // unranked outlets go last, newest first.
 export const PRESS: { title: string; date: string; outlet: string; href: string; image?: string; logo?: { src: string; width: number; height: number; tall?: boolean }; featured?: boolean; rank?: number }[] = [
   {
+    title: "INSIDE: endo, the Software Behind Modern Sports Agencies",
+    date: "2026-12-17",
+    outlet: "No Huddle",
+    href: "https://nohuddle.io/volume/endo",
+  },
+  {
+    title: "How Much Is an Athlete Endorsement Actually Worth? (The Colosseum Ep. 9 with Mike Boushy)",
+    date: "2026-12-03",
+    outlet: "The Colosseum",
+    href: "https://www.youtube.com/watch?v=nmKIse30Fy0",
+  },
+  {
     title: "The software empowering modern sports agents",
     date: "2026-11-30",
     outlet: "Morrissette Entrepreneurship",
@@ -14,12 +26,6 @@ export const PRESS: { title: string; date: string; outlet: string; href: string;
     // Crest plus three lines of type: shown taller so the words stay legible.
     logo: { src: "/press/western-morrissette.png", width: 760, height: 264, tall: true },
     rank: 5,
-  },
-  {
-    title: "The software empowering modern sports agents",
-    date: "2026-11-30",
-    outlet: "Morrissette Entrepreneurship",
-    href: "https://entrepreneurship.uwo.ca/news/2026/11/the-software-empowering-modern-sports-agents/",
   },
   {
     title: "Toronto Startup endo is Transforming How Sports Agencies Manage Athlete Endorsements",
