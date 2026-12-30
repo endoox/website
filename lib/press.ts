@@ -11,18 +11,21 @@ export const PRESS: { title: string; date: string; outlet: string; href: string;
     date: "2026-12-17",
     outlet: "No Huddle",
     href: "https://nohuddle.io/volume/endo",
+    image: "/press/no-huddle.png",
   },
   {
     title: "How Much Is an Athlete Endorsement Actually Worth? (The Colosseum Ep. 9 with Mike Boushy)",
     date: "2026-12-03",
     outlet: "The Colosseum",
     href: "https://www.youtube.com/watch?v=nmKIse30Fy0",
+    image: "/press/colosseum.jpg",
   },
   {
     title: "The software empowering modern sports agents",
     date: "2026-11-30",
     outlet: "Morrissette Entrepreneurship",
     href: "https://entrepreneurship.uwo.ca/news/2026/11/the-software-empowering-modern-sports-agents/",
+    image: "/press/western-morrissette-cover.png",
     // Crest plus three lines of type: shown taller so the words stay legible.
     logo: { src: "/press/western-morrissette.png", width: 760, height: 264, tall: true },
     rank: 5,
