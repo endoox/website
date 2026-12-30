@@ -7,6 +7,7 @@
 .legal p { margin: 0 0 16px; color: #3d4450; }
 .legal ul { margin: 0 0 18px; padding-left: 22px; color: #3d4450; }
 .legal li + li { margin-top: 6px; }
+.legal p a { text-decoration: underline; text-underline-offset: 3px; }
 .legal strong { color: var(--ink); font-weight: 600; }
 @media (max-width: 600px) { .legal { padding: 132px 16px 80px; } }
 .legal .item { margin-left: 22px; }
